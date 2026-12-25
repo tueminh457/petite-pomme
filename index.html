@@ -319,10 +319,17 @@ const CL={},BUF={};let DICT=null,ctx=null,src=null,turn=0,dload=null;
 const cut=(file,ws,len)=>{let o=0;ws.forEach((w,i)=>{CL[w]??=[file,o,o+len[i]];o+=len[i]})};
 const clips=fetch('clips.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(c=>c.words.length&&cut(c.file,c.words,c.len));return Object.fromEntries(a.map(c=>[c.file,c.len]))}).catch(()=>null);
 const loadDict=()=>dload||=Promise.all([fetch('dict.json').then(r=>{if(!r.ok)throw 0;return r.json()}),clips]).then(([d,L])=>{d.forEach(e=>{e.b=bare(e.w);e.fb=e.f.map(bare);e.en=e.p.flatMap(p=>p[1]).flatMap(x=>x.toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g,' ').split(/[,;]/)).map(x=>' '+x.replace(/[^a-z'-]+/g,' ').trim()+' ')});if(L)for(let i=0;i<d.length;i+=150)cut('d'+i/150,d.slice(i,i+150).map(e=>e.w),L['d'+i/150]);DICT=d}).catch(e=>{dload=null;throw e});
-async function speak(t){const me=++turn;try{ctx||=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+/* iPhones mute Web Audio on silent, so clips play through one <audio> element, started inside the tap so it may play again once loaded */
+const au=new Audio();au.preload='auto';let unlocked=false,clipUrl='';
+const HUSH='data:audio/wav;base64,UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YRAAAACAgICAgICAgICAgICAgICA';
+async function speak(t){const me=++turn;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{ctx||=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+ if(unlocked)au.pause();else{au.src=HUSH;au.play().then(()=>unlocked=true,()=>{})}
  try{src?.stop()}catch(e){}window.speechSynthesis?.cancel();
  try{await clips;let c=CL[t];if(!c){await loadDict();c=CL[t]||CL[t.replace(/^(le |la |l'|les |un |une )/i,'')]}if(!c)return device(t);
-  const all=await(BUF[c[0]]||=fetch('audio/'+c[0]+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));const b=await ctx.decodeAudioData(all.slice(c[1],c[2]));if(me!==turn)return;src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start()}
+  const all=await(BUF[c[0]]||=fetch('audio/'+c[0]+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));if(me!==turn)return;const bit=all.slice(c[1],c[2]);
+  try{if(clipUrl)URL.revokeObjectURL(clipUrl);clipUrl=URL.createObjectURL(new Blob([bit],{type:'audio/mpeg'}));au.src=clipUrl;await au.play();unlocked=true;return}catch(e){if(me!==turn)return}
+  const b=await ctx.decodeAudioData(bit);if(me!==turn)return;if(ctx.state!=='running')return toast('Sound is ready. Tap the speaker again.');src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start()}
  catch(e){const c=CL[t];if(c)delete BUF[c[0]];if(me===turn)device(t)}}
 function device(t){const s=window.speechSynthesis,vs=s?.getVoices()||[],v=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang));if(!s||vs.length&&!v)return toast('No recording for this one, and this device has no French voice.');const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;if(v)u.voice=v;s.speak(u)}
 const ear=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Hear ${esc(t)}"><svg><use href="#ear"/></svg></button>`;
