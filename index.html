@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Petite pomme</title>
+<meta name="claude:search" content="A French revision app with a goal tracker and a searchable French-English dictionary with recorded pronunciation. Flashcards, le or la, typing and listening practice for beginner units, with words coming back on a schedule and an apple that gets eaten as the daily card goal fills. Hand-drawn stationery look: butter yellow, blue polka dots and gingham by day, black sky and stars by night. Also: vocabulary trainer, spaced repetition, Duolingo companion, goal list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Petite pomme">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8e2,#0c0b0e);--card:light-dark(#fffdf4,#17151b);--ink:light-dark(#54121f,#fbeee4);--soft:light-dark(#7d4a3c,#cdbcb8);--line:light-dark(#54121f,#f3e6dc);--red:light-dark(#a8162c,#c24a35);--pink:light-dark(#f4b6ca,#f3c1cd);--blue:light-dark(#c2dbf0,#0c0b0e);--dot:light-dark(#fff8e2,#ffffff14);--yellow:light-dark(#f9dc84,#1d1a22);--ydot:light-dark(#fff3c4,#ffffff12);--star:light-dark(#fff3a8,#f5e08c);--flesh:light-dark(#fff1c4,#f6eab0);--btn:light-dark(#a8162c,#f3c1cd);--on:light-dark(#fff8e2,#2a0f16);--shade:light-dark(#8fb4d4,#000);--stem:light-dark(#7a5630,#b99a72);--hand:"Patrick Hand","Comic Sans MS",cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mali,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.08;margin:0}h2{font-size:34px}p{margin:0}
+.in{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,select{font:inherit;color:inherit;font-size:16px}
+button{min-height:44px;border:1.6px solid var(--line);background:var(--card);border-radius:14px 17px 13px 18px;padding:8px 16px;cursor:pointer;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+button.go{background:var(--btn);color:var(--on);border-color:var(--btn)}
+button.bare{border:0;background:none;padding:8px;text-decoration:underline;text-underline-offset:4px}
+input,select{min-height:46px;width:100%;border:1.6px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px}
+label{display:block;font-weight:600;font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+.say{width:44px;padding:0;display:inline-grid;place-items:center;flex:none}.say svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
+<symbol id="star" viewBox="0 0 40 40"><path d="M20 2 24.5 15 38 16.500 27 25 30.500 38 19 30 8 37 12 24 2 14.500 15.500 14Z" stroke="var(--line)" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+<symbol id="spark" viewBox="0 0 40 40"><path d="M20 1Q22 18 38 20 22 22 20 39 18 22 2 20 18 18 20 1Z" stroke="var(--line)" stroke-width="1.2"/></symbol>
+<symbol id="shell" viewBox="0 0 50 46"><path d="M25 43C10 40 2 28 4 17 8 14 10 11 13 7 17 7 21 5 25 2 29 5 33 7 37 7 40 11 43 14 46 17 48 28 40 40 25 43Z" stroke="var(--line)" stroke-width="1.5"/><path d="M25 42 14 9M25 42 25 4M25 42 36 9M25 42 6 20M25 42 44 20M17 43h16" fill="none" stroke="var(--line)" stroke-width="1.2" stroke-linecap="round"/></symbol>
+<symbol id="bow" viewBox="0 0 80 56"><path d="M38 20C26 4 8 2 5 9 2 18 5 29 11 32 20 32 30 28 38 23M42 20C54 4 70 1 75 9 78 17 76 29 69 32 60 32 50 28 42 23M37 25C32 36 27 44 18 53L30 50 33 55C38 44 40 35 41 27M43 25C48 36 53 43 63 51L51 50 49 55C44 45 41 36 40 27" stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round"/><rect x="34" y="15" width="12" height="13" rx="5" stroke="var(--line)" stroke-width="1.6"/></symbol>
+<symbol id="ear" viewBox="0 0 24 24"><path d="M4 9.500h4L13 5v14l-5-4.500H4ZM16 9q2 3 0 6M18.500 6.500q4 5.500 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<style>
+.ging{height:26px;background:repeating-linear-gradient(90deg,light-dark(#f4b6ca99,#0c0b0e) 0 light-dark(13px,13px),transparent 0 26px),var(--card);background:repeating-linear-gradient(90deg,light-dark(#ef9fb899,#0c0b0ecc) 0 9px,transparent 0 18px),repeating-linear-gradient(light-dark(#ef9fb899,#0c0b0ecc) 0 9px,transparent 0 18px),light-dark(#fffdf4,#f3c1cd)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:14px}
+h1{font-size:34px;margin-right:auto}
+nav{display:flex;gap:6px}nav a{color:inherit;text-decoration:none;font-weight:600;padding:9px 14px;border:1.6px solid transparent;border-radius:16px 13px 17px 12px}nav a[aria-current]{border-color:var(--line);background:var(--yellow)}
+#note{font-size:14px;padding-bottom:10px;color:var(--soft)}
+</style>
+<div class="ging"></div>
+<header><div class="in"><h1>Petite pomme</h1>
+<nav aria-label="Sections"><a href="#french" id="nf">French</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals</a></nav>
+<button id="mode" aria-label="Switch between day and night">Night</button></div>
+<div class="in"><p id="note" role="status">Opening your saved progress…</p></div></header>
+
+<main>
+<div id="vf">
+<style>
+.hero{position:relative;background:radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 0 0/44px 44px,radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 22px 22px/44px 44px,var(--blue);border-block:1.6px solid var(--line);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,48px);align-items:center;padding-block:clamp(22px,4vw,48px);position:relative}
+.sky{position:absolute;inset:0;pointer-events:none}.sky svg{position:absolute}
+.ap{text-align:center}.ap>svg{width:min(100%,330px);display:block;margin:auto}
+.ap b{font:400 30px/1.1 var(--hand);display:block}.ap p{font-size:15px}
+.ap .tag{display:inline-block;background:var(--card);border:1.6px solid var(--line);border-radius:18px 15px 20px 14px;padding:8px 18px;margin-top:4px}
+.b{opacity:0;transition:opacity .25s}.b.on{opacity:1}
+#stage{background:var(--card);border:1.6px solid var(--line);border-radius:26px 22px 28px 20px;padding:clamp(18px,3vw,28px);min-height:380px;display:flex;flex-direction:column;gap:14px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;padding:0;margin:0}
+.modes button{text-align:left;padding:10px 14px;line-height:1.3}.modes button[aria-pressed=true]{background:var(--pink);color:#54121f}.modes small{display:block;font-weight:400;font-size:13px}
+.q{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:12px 0}
+.q .big{font:400 clamp(30px,5vw,44px)/1.12 var(--hand);overflow-wrap:anywhere}.q .ans{font-size:19px}
+.bar{height:10px;border:1.4px solid var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr)}.ap>svg{width:210px}.playing .ap>svg{width:96px}.playing .ap .tag{display:none}#stage{min-height:340px}h1{font-size:30px}header .in{gap:8px;padding-block:10px}h1{flex:1 0 60%}header nav{order:3}}
+</style>
+<section class="hero"><div class="sky" aria-hidden="true" id="sky"></div><div class="in">
+<div class="ap"><svg viewBox="0 0 240 240" role="img" aria-label="Apple showing today's progress" id="apple"><defs>
+<path id="body" d="M120 72C96 52 48 54 33 96 20 140 46 206 84 222 100 228 110 221 120 220 131 221 142 228 157 222 196 206 220 140 207 96 192 54 144 52 120 72Z"/>
+<clipPath id="cb"><use href="#body"/></clipPath>
+<mask id="mr"><rect width="240" height="240" fill="#fff"/><g id="mrb"></g></mask><mask id="mo"><rect width="240" height="240" fill="#fff"/><g id="mob"></g></mask><mask id="mf"><rect width="240" height="240" fill="#fff"/><g id="mfb"></g></mask></defs>
+<ellipse cx="120" cy="226" rx="78" ry="8" fill="var(--shade)" opacity=".5"/>
+<g filter="url(#wob)">
+<path d="M88 72C104 100 108 122 106 146 104 176 94 200 84 219 100 228 112 220 120 220 130 220 142 228 156 219 146 200 136 176 134 146 132 122 137 100 152 72 138 60 130 66 120 72 110 66 102 60 88 72Z" fill="var(--flesh)" stroke="var(--line)" stroke-width="2"/>
+<path d="M88 72C92 80 95 84 98 88Q120 96 142 88 148 80 152 72C138 60 130 66 120 72 110 66 102 60 88 72ZM84 219Q90 208 94 203 120 212 146 203 150 210 156 219C142 228 130 220 120 220 112 220 100 228 84 219Z" fill="var(--red)"/>
+<path d="M115 138q-7 9 0 17 6-9 0-17ZM126 138q-6 9 1 17 6-9-1-17Z" fill="#54121f"/>
+<g mask="url(#mo)"><use href="#body" fill="var(--line)" stroke="var(--line)" stroke-width="2.400"/></g>
+<g mask="url(#mf)"><use href="#body" fill="var(--flesh)" stroke="var(--line)" stroke-width="2.400"/></g>
+<g mask="url(#mr)"><use href="#body" fill="var(--red)"/><g clip-path="url(#cb)"><path d="M210 80C214 150 180 214 110 214L120 240 240 240 240 80Z" fill="#54121f" opacity=".28"/><path d="M52 104Q58 80 80 76" fill="none" stroke="var(--flesh)" stroke-width="7" stroke-linecap="round"/>
+<g fill="var(--flesh)" stroke="none"><use href="#spark" x="66" y="112" width="30" height="30"/><use href="#spark" x="146" y="92" width="24" height="24"/><use href="#spark" x="112" y="156" width="34" height="34"/><use href="#spark" x="72" y="176" width="20" height="20"/><use href="#spark" x="168" y="150" width="20" height="20"/></g></g><use href="#body" fill="none" stroke="var(--line)" stroke-width="2.400"/></g>
+<path d="M119 76Q116 50 126 30" fill="none" stroke="var(--line)" stroke-width="11" stroke-linecap="round"/><path d="M119 76Q116 50 126 30" fill="none" stroke="var(--stem)" stroke-width="7" stroke-linecap="round"/></g>
+<use href="#bow" x="82" y="38" width="74" height="52" fill="var(--pink)"/></svg>
+<div class="tag"><b id="cnt">0 of 20 cards</b><p id="cap">Every 4 cards takes a bite.</p></div></div>
+<div id="stage"></div>
+</div></section>
+
+<style>
+.units{background:radial-gradient(circle,var(--ydot) 0 3px,transparent 3.500px) 0 0/20px 20px,var(--yellow);border-bottom:1.6px solid var(--line);padding-block:clamp(28px,5vw,54px)}
+.head{display:grid;grid-template-columns:minmax(0,1.200fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:end;margin-bottom:20px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+details{background:var(--card);border:1.6px solid var(--line);border-radius:16px 19px 15px 20px}
+summary{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 14px;min-height:52px;cursor:pointer;list-style:none;font-weight:600;line-height:1.3}summary::-webkit-details-marker{display:none}
+summary span:first-child{font:400 22px var(--hand)}summary small{font-weight:400;font-size:13px}
+details.now{background:var(--pink);color:#54121f}
+details.now button{color:var(--ink)}details.now button.go{color:var(--on)}
+.w{list-style:none;margin:0;padding:0 14px 6px}.w li{display:flex;gap:10px;align-items:center;padding:5px 0;border-top:1px dashed currentColor}.w li div{flex:1;line-height:1.35}.w small{display:block;font-size:14px}
+details .row{padding:4px 14px 14px}
+.mine{padding-block:clamp(28px,5vw,54px)}.mine .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.200fr);gap:32px;align-items:start}
+form{display:grid;gap:12px}
+.empty{border:1.6px dashed var(--line);border-radius:20px;padding:22px;text-align:center}
+@media(max-width:620px){.head,.mine .in,#list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="units"><div class="in"><div class="head"><h2>Your units</h2>
+<label>I'm on<select id="unit"></select></label><label>Find a word<input id="find" type="search" placeholder="pomme or apple" autocomplete="off"></label></div>
+<div id="list"></div></div></section>
+<section class="mine"><div class="in"><div><h2>Words from Duolingo</h2><p style="margin:8px 0 16px">Missed something in a lesson? Save it here, or from the dictionary, and it joins your cards.</p>
+<form id="wf"><label>French<input id="wfr" required maxlength="120" lang="fr" autocomplete="off" placeholder="la rentrée"></label><label>English<input id="wen" required maxlength="120" autocomplete="off" placeholder="back to school"></label><button class="go">Save word</button></form></div>
+<div id="mylist"></div></div></section>
+</div>
+
+<div id="vd" hidden>
+<style>
+.dt{position:relative;display:grid;gap:14px}.dt .big{font-size:22px;min-height:58px;border-radius:20px 17px 22px 16px}
+.az{display:flex;gap:4px;padding:4px 4px 8px}.az button{flex:none;width:44px;padding:0;font:400 21px var(--hand)}
+#dl{display:grid;gap:12px}
+.e{background:var(--card);border:1.6px solid var(--line);border-radius:24px 20px 26px 19px;padding:16px clamp(14px,3vw,24px);display:grid;gap:8px}
+.e header{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.e h3{font-size:30px;overflow-wrap:anywhere}.e .ipa{font:18px/1.2 "Noto Sans","Segoe UI",Arial,sans-serif;color:var(--soft)}
+.e header button:last-child{margin-left:auto}.e dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 12px}.e dt{font-size:14px;color:var(--soft);padding-top:2px}.e dd{margin:0}.e ol{margin:0;padding-left:20px}.e em{font-style:normal;background:var(--pink);color:#54121f;border-radius:9px;padding:1px 9px;font-size:14px;font-weight:600}
+.key{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 18px;padding:4px 16px 16px}.key b{font:600 19px "Noto Sans","Segoe UI",Arial,sans-serif;display:inline-block;min-width:34px}
+#vd details summary{display:flex}
+@media(max-width:620px){.e dl{grid-template-columns:minmax(0,1fr);gap:2px}.e dd{margin-bottom:6px}nav a{padding:9px 11px}}
+</style>
+<section class="gh"><div class="sky" aria-hidden="true" id="sky3"></div><div class="in dt">
+<h2>Dictionary</h2>
+<label>French or English<input class="big" id="dq" type="search" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="achète, apple, il y a…"></label>
+<div class="scroll az" id="az" aria-label="Browse by letter"></div>
+<p id="dn" role="status" style="font-weight:600"></p><div id="dl"></div>
+<button id="dm" hidden>Show more</button>
+<details><summary>How to read the sounds between / /</summary><div class="key" id="key"></div></details>
+<p style="font-size:13px;background:var(--card);border-radius:14px;padding:10px 16px">Meanings from Wiktionary (CC BY-SA), adapted. Word frequency and genders from Lexique 3 (CC BY-SA). Sounds from ipa-dict. Voice made from the SIWIS French recordings (CC BY 4.0).</p>
+</div></section>
+</div>
+
+<div id="vg" hidden>
+<style>
+.gh{background:radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 0 0/44px 44px,radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 22px 22px/44px 44px,var(--blue);border-block:1.6px solid var(--line);position:relative;overflow:hidden;padding-block:clamp(26px,4vw,46px);min-height:calc(100vh - 190px)}
+.gh>.in{position:relative}.gh h2{margin-right:auto}
+#gl{display:grid;gap:16px;margin-top:20px}
+.g{background:var(--card);border:1.6px solid var(--line);border-radius:26px 21px 28px 20px;padding:18px clamp(16px,3vw,26px)}
+.g h3{font-size:26px;overflow-wrap:anywhere}.g .t{display:flex;gap:14px;justify-content:space-between;align-items:start}.g .n{font:400 26px/1.1 var(--hand);white-space:nowrap}
+.g>svg{width:100%;height:54px;display:block;margin:8px 0}.g p{font-size:14px;color:var(--soft);margin-right:auto}
+#gf{background:var(--card);border:1.6px solid var(--line);border-radius:24px;padding:22px;margin-top:18px}
+.f3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+@media(max-width:620px){.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--btn);color:var(--on);border-radius:16px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;z-index:5;width:max-content;max-width:calc(100vw - 32px)}#toast button{color:inherit}
+</style>
+<section class="gh"><div class="sky" aria-hidden="true" id="sky2"></div><div class="in">
+<div class="row"><h2>Goals</h2><button class="go" id="add">New goal</button></div>
+<form id="gf" hidden><h3 id="gt" style="font-size:26px">New goal</h3><label>What do you want to do?<input id="gname" required maxlength="90" autocomplete="off" placeholder="Read 6 books"></label>
+<div class="f3"><label>Target<input id="gtar" type="number" min="1" max="100000" step="1" required value="10"></label><label>Counted in<input id="gunit" maxlength="20" placeholder="books" autocomplete="off"></label><label>Done so far<input id="gcur" type="number" min="0" max="100000" step="1" value="0"></label><label>By (optional)<input id="gby" type="date"></label></div>
+<div class="row"><button class="go">Save goal</button><button type="button" id="gx">Cancel</button></div></form>
+<div id="gl"></div></div></section>
+</div>
+</main>
+<footer class="in" style="padding-block:22px">
+<style>footer details summary{display:flex}footer details>div{padding:2px 16px 18px;display:grid;gap:14px;max-width:640px}footer ol{margin:0;padding-left:22px}footer a{color:inherit}</style>
+<details id="gs" hidden><summary>Sync phone and computer</summary><div>
+<div id="goff" style="display:grid;gap:12px"><p>Your progress can sync through a private file in your own GitHub account. Do this once on each device.</p>
+<ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Petite%20pomme" target="_blank" rel="noopener">Make a key on GitHub</a>. Keep only “gist” ticked and choose how long it lasts.</li><li>Copy the key and paste it here.</li></ol>
+<label>GitHub key<input id="gkey" type="password" autocomplete="off" placeholder="ghp_…"></label><button class="go" id="gon">Start syncing</button>
+<p style="font-size:14px">The key stays on this device and is only sent to GitHub. The file is unlisted, so anyone given its exact link could read it.</p></div>
+<div id="gyes" hidden class="row"><button class="go" id="gnow">Sync now</button><button id="gno">Stop syncing on this device</button></div>
+<p id="gst" role="status"></p></div></details>
+<details style="margin-top:10px"><summary>Move my progress</summary><div><p>Copy your progress from one version of the app, then paste it into the other.</p>
+<button id="xout">Copy my progress</button><label>Progress code<input id="xin" autocomplete="off" placeholder="Paste it here"></label><button id="xgo">Add this progress</button></div></details>
+</footer>
+<div class="ging"></div>
+<div id="toast" role="status" hidden><span></span><button class="bare">Undo</button></div>
+
+<script>
+{
+const T={
+'1-1':['Order at a café',"le café=coffee;le thé=tea;l'eau*f=water;le croissant=croissant;la pizza=pizza;le lait=milk;s'il vous plaît=please (polite);merci=thank you;Un café, s'il vous plaît.=A coffee, please."],
+'1-2':['Greet new people',"bonjour=hello;bonsoir=good evening;salut=hi;au revoir=goodbye;enchanté=nice to meet you (said by a man);le nom=name;ça va ?=how's it going?;Je m'appelle Léa.=My name is Léa."],
+'1-3':["Talk about your family","la mère=mother;le père=father;la sœur=sister;le frère=brother;la fille=daughter;le fils=son;le mari=husband;la famille=family;J'ai un frère et une sœur.=I have a brother and a sister."],
+'1-4':["Discuss people's traits","grand=tall (masculine);petite=small (feminine);gentil=kind (masculine);drôle=funny;intelligente=smart (feminine);timide=shy;l'homme*m=man;la femme=woman;Elle est très gentille.=She is very kind."],
+'1-5':['Describe what you want to buy',"la robe=dress;le pantalon=pants;la chemise=shirt;le chapeau=hat;le sac=bag;la chaussure=shoe;acheter=to buy;rouge=red;Je veux une robe rouge.=I want a red dress."],
+'1-6':['Talk about languages',"le français=French (language);l'anglais*m=English (language);le vietnamien=Vietnamese (language);la langue=language;parler=to speak;un peu=a little;bien=well;Je parle un peu français.=I speak a little French."],
+'1-7':['Ask where your belongings are',"où=where;la clé=key;le téléphone=phone;la valise=suitcase;le passeport=passport;ici=here;là-bas=over there;sur=on;Où est mon téléphone ?=Where is my phone?"],
+'1-8':['Invite a friend over',"l'ami*m=friend (male);l'amie*f=friend (female);la maison=house;l'appartement*m=apartment;venir=to come;ce soir=tonight;demain=tomorrow;avec=with;Tu veux venir chez moi ?=Do you want to come to my place?"],
+'1-9':['Greet guests',"bienvenue=welcome;l'invité*m=guest (male);la porte=door;la chaise=chair;le salon=living room;entrer=to come in;bonne nuit=good night;à bientôt=see you soon;Entrez, s'il vous plaît.=Come in, please."],
+'1-10':['Talk about your neighbors',"le voisin=neighbor (male);la voisine=neighbor (female);le chat=cat;le chien=dog;la rue=street;l'immeuble*m=apartment building;habiter=to live (somewhere);à côté de=next to;Mon voisin a deux chats.=My neighbor has two cats."],
+'2-1':['Introduce yourself',"l'étudiant*m=student (male);l'étudiante*f=student (female);la ville=city;le pays=country;l'an*m=year (of age);venir de=to come from;aussi=also;J'habite au Vietnam.=I live in Vietnam.;Je suis étudiante.=I am a student. (female)"],
+'2-2':['Ask for directions',"la gare=train station;le métro=subway;la banque=bank;à gauche=on the left;à droite=on the right;tout droit=straight ahead;loin=far;près=near;Où est la gare ?=Where is the train station?"],
+'2-3':["Describe what's happening","regarder=to watch;écouter=to listen;manger=to eat;dormir=to sleep;lire=to read;écrire=to write;maintenant=now;la télé=TV;Elle est en train de manger.=She is eating (right now)."],
+'2-4':['Ask for information',"quand=when;pourquoi=why;comment=how;combien=how much;qui=who;la question=question;la réponse=answer;ouvert=open (masculine);Le musée est ouvert ?=Is the museum open?"],
+'2-5':['Describe your lunch routine',"le déjeuner=lunch;la salade=salad;le sandwich=sandwich;la soupe=soup;le fromage=cheese;la cantine=cafeteria;d'habitude=usually;midi=noon;Je déjeune à midi.=I have lunch at noon."],
+'2-6':['Order at a bakery',"la boulangerie=bakery;le pain=bread;la baguette=baguette;le gâteau=cake;la tarte=tart;le chocolat=chocolate;la pomme=apple;je voudrais=I would like;Je voudrais deux baguettes.=I would like two baguettes."],
+'2-7':['Describe your favorite countries',"la France=France;l'Italie*f=Italy;le Japon=Japan;l'Espagne*f=Spain;la plage=beach;la montagne=mountain;préféré=favorite (masculine);beau=beautiful (masculine);La France est mon pays préféré.=France is my favorite country."],
+'2-8':['Prepare for a party',"la fête=party;la musique=music;la boisson=drink;le ballon=balloon;la bougie=candle;inviter=to invite;danser=to dance;préparer=to prepare;Nous préparons une fête.=We are preparing a party."],
+'2-9':['Suggest gift ideas',"le cadeau=gift;le livre=book;la fleur=flower;le bijou=piece of jewelry;le parfum=perfume;l'anniversaire*m=birthday;offrir=to give (a gift);peut-être=maybe;C'est un cadeau pour ma mère.=It's a gift for my mother."],
+'2-10':['Ask for directions',"le pont=bridge;la place=square (in a town);le coin=corner;l'église*f=church;tourner=to turn;traverser=to cross;devant=in front of;derrière=behind;Tournez à gauche après le pont.=Turn left after the bridge."],
+'2-11':['Talk about jobs',"le travail=work;le bureau=office;le médecin=doctor;le serveur=waiter;la serveuse=waitress;l'avocat*m=lawyer (male);la cuisinière=cook (female);travailler=to work;Mon père est médecin.=My father is a doctor."],
+'2-12':['Describe your daily routine',"se réveiller=to wake up;se lever=to get up;se doucher=to shower;s'habiller=to get dressed;le matin=morning;le soir=evening;tôt=early;tard=late;Je me lève à sept heures.=I get up at seven o'clock."],
+'2-13':["Discuss your family's origins","la grand-mère=grandmother;le grand-père=grandfather;les parents=parents;l'origine*f=origin;né=born (masculine);vietnamienne=Vietnamese (feminine);française=French (feminine);étranger=foreign (masculine);Ma famille vient du Vietnam.=My family comes from Vietnam."],
+'2-14':['Describe your school day',"l'école*f=school;le cours=class;le professeur=teacher;l'élève*m=pupil (male);les devoirs=homework;la bibliothèque=library;le cahier=notebook;le stylo=pen;l'histoire*f=history;la matière=school subject;apprendre=to learn;commencer=to start;finir=to finish;J'ai cours à neuf heures.=I have class at nine o'clock.;Je fais mes devoirs le soir.=I do my homework in the evening."],
+'2-15':['Talk about sports',"le sport=sport;le football=soccer;la natation=swimming;l'équipe*f=team;le vélo=bike;courir=to run;nager=to swim;gagner=to win;Je joue au tennis.=I play tennis."],
+'2-16':['Discuss what you like to do',"aimer=to like;adorer=to love (an activity);détester=to hate;le film=movie;la photo=photo;dessiner=to draw;chanter=to sing;voyager=to travel;J'aime dessiner.=I like to draw."],
+'2-17':['Talk about your flight',"l'avion*m=plane;le vol=flight;l'aéroport*m=airport;le billet=ticket;la place assise=seat;en retard=late (delayed);à l'heure=on time;partir=to leave;Mon vol est en retard.=My flight is late."],
+'2-18':['Complain about clothes',"la taille=size;le manteau=coat;la jupe=skirt;le pull=sweater;trop=too (much);court=short (masculine);serré=tight (masculine);moche=ugly;Cette jupe est trop courte.=This skirt is too short."],
+'2-19':['Discuss prices',"le prix=price;l'argent*m=money;cher=expensive (masculine);gratuit=free of charge (masculine);la carte=card;payer=to pay;coûter=to cost;le magasin=store;Combien ça coûte ?=How much does it cost?"],
+'2-20':['Ask about famous people',"célèbre=famous;l'acteur*m=actor;l'actrice*f=actress;la chanteuse=singer (female);l'écrivain*m=writer;connaître=to know (a person);la vie=life;le monde=world;Tu connais cet acteur ?=Do you know this actor?"],
+'2-21':['Invite your friends out',"sortir=to go out;le cinéma=movie theater;le restaurant=restaurant;le concert=concert;libre=free (available);occupé=busy (masculine);d'accord=okay;ensemble=together;On va au cinéma ?=Shall we go to the movies?"],
+'2-22':['Plan a trip',"le voyage=trip;les vacances=vacation;le train=train;la voiture=car;la mer=sea;visiter=to visit (a place);réserver=to book;la semaine=week;Je vais visiter Paris.=I am going to visit Paris."],
+'2-23':['Talk about your clothes',"le vêtement=piece of clothing;la veste=jacket;le jean=jeans;l'écharpe*f=scarf;la couleur=color;porter=to wear;neuf=brand new (masculine);bleu=blue (masculine);Je porte une veste noire.=I am wearing a black jacket."],
+'2-24':['Describe your surroundings',"le parc=park;l'arbre*m=tree;la rivière=river;le quartier=neighborhood;calme=quiet;bruyant=noisy (masculine);il y a=there is;entre=between;Il y a un parc près d'ici.=There is a park near here."],
+'2-25':['Order drinks at breakfast',"le petit déjeuner=breakfast;le jus d'orange=orange juice;la tasse=cup;le verre=glass;le sucre=sugar;chaud=hot (masculine);froid=cold (masculine);boire=to drink;Un thé sans sucre, merci.=A tea without sugar, thank you."],
+'2-26':['Talk about sports',"le match=match;le joueur=player (male);la balle=ball (small);la course=race;le stade=stadium;perdre=to lose;fort=strong (masculine);souvent=often;Notre équipe gagne souvent.=Our team often wins."],
+'2-27':['Talk about music you like',"la chanson=song;la guitare=guitar;le piano=piano;le groupe=band;la voix=voice;jouer=to play;fort=loud (masculine);triste=sad;J'adore cette chanson.=I love this song."],
+'2-28':['Book a hotel room',"l'hôtel*m=hotel;la chambre=bedroom;le lit=bed;la salle de bains=bathroom;la nuit=night;l'étage*m=floor (level);propre=clean;la réservation=reservation;Je voudrais une chambre pour deux nuits.=I would like a room for two nights."],
+'2-29':['Describe tasks at work',"la réunion=meeting;le collègue=colleague (male);le projet=project;l'ordinateur*m=computer;le client=customer (male);envoyer=to send;appeler=to call;important=important (masculine);J'ai une réunion ce matin.=I have a meeting this morning."],
+'2-30':['Talk about exams',"l'examen*m=exam;la note=grade;l'erreur*f=mistake;facile=easy;difficile=difficult;réussir=to succeed;étudier=to study;prêt=ready (masculine);L'examen est difficile.=The exam is difficult."]};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plain=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim(),bare=s=>plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const mk=(u,s,en,k)=>{const [fr,x]=s.split('*');const m=fr.match(/^(le |la |l')(\S.*)$/i);const g=/[.?!]$/.test(fr)?'':x||(/^le /.test(fr)?'m':/^la /.test(fr)?'f':'');return{u,k:k||bare(fr).replace(/[^a-z0-9]+/g,'_'),fr,en,g,noun:g&&m?m[2]:''}};
+const IDS=Object.keys(T),CARDS={};
+for(const u of IDS)CARDS[u]=T[u][1].split(';').map(p=>{const i=p.indexOf('=');return mk(u,p.slice(0,i),p.slice(i+1))});
+const day=(n=0)=>{const d=new Date;d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GAP=[0,1,3,7,16,35],MODES={flash:['Flashcards','See French, recall English'],gender:['Le or la','Pick the article'],type:['Type it','English to French'],listen:['Listen','Hear it, then write it']};
+const S={settings:{},prog:{},days:{},mywords:{},goals:{}};
+let ready=false,store=null,mode='flash',scope='all',ses=null,view='french',editing=null,open={},undo=null,toastT;
+
+/* saving: one document per unit, day, word and goal; one write at a time per document */
+const pend={},busy={};
+const note=t=>{$('note').textContent=t;$('note').hidden=!t};
+async function save(c,id,v){const p=c+'/'+id;if(v)S[c][id]=v;else delete S[c][id];if(!store)return;pend[p]=[c,id,v];if(busy[p])return;busy[p]=1;
+ while(pend[p]){const j=pend[p];delete pend[p];try{await store(...j);if($('note').dataset.err){delete $('note').dataset.err;note('')}}catch(e){$('note').dataset.err=1;note("That last change didn't save. Check your connection; it saves again with your next change.")}}delete busy[p]}
+/* outside Claude: kept in this browser, and synced through the person's own GitHub gist if they add a key.
+   M holds the time of each document's last change, deletions included; the newer copy wins */
+let M={},key='',gist='',pushT,syncing=null,again=false,online=false;
+const LS={get(k){try{return localStorage.getItem(k)||''}catch(e){return''}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const keep=()=>{localStorage.setItem('pomme',JSON.stringify(S));localStorage.setItem('pomme-times',JSON.stringify(M))};
+function local(msg){let d={};try{d=JSON.parse(LS.get('pomme')||'{}');M=JSON.parse(LS.get('pomme-times')||'{}')}catch(e){}
+ for(const c in S){Object.assign(S[c],d[c]||{});for(const i in S[c])M[c+'/'+i]||=1}
+ store=async(c,id)=>{M[c+'/'+id]=Date.now();keep();if(key){clearTimeout(pushT);pushT=setTimeout(sync,2500)}};ready=true;note(msg);all()}
+const pack=()=>{const o={};for(const p in M){const[c,i]=p.split('/');o[p]={t:M[p],v:S[c]?.[i]||null}}return o};
+function merge(docs){let ch=false;for(const p in docs){const[c,i]=p.split('/'),n=docs[p],o=S[c]?.[i],t=M[p]||0;if(!S[c]||!i||!n||typeof n.t!=='number')continue;
+  let v=n.t>t?n.v:o||null;if(n.v&&o){if(c==='days')v={n:Math.max(+n.v.n||0,+o.n||0)};if(c==='prog'){const[x,y]=n.t>t?[o,n.v]:[n.v,o];v={cards:{...x.cards,...y.cards}}}}
+  if(JSON.stringify(v)!==JSON.stringify(o||null)){ch=true;if(v)S[c][i]=v;else delete S[c][i]}M[p]=Math.max(t,n.t)}return ch}
+async function api(path,o={}){const q=await fetch('https://api.github.com/'+path,{cache:'no-store',...o,headers:{Authorization:'Bearer '+key,Accept:'application/vnd.github+json'}});if(!q.ok){const e=Error(q.status);e.code=q.status;throw e}return q.json()}
+const FILE='petite-pomme.json',same=(a,b)=>{const f=o=>JSON.stringify(Object.keys(o).sort().map(k=>[k,o[k].t,o[k].v]));return f(a)===f(b)};
+function sync(){if(!key)return;if(syncing){again=true;return syncing}clearTimeout(pushT);return syncing=(async()=>{try{
+  if(!gist){for(let n=1;n<9&&!gist;n++){const l=await api('gists?per_page=100&page='+n);gist=l.find(g=>g.files[FILE])?.id||'';if(l.length<100)break}}
+  let far={};if(gist){const g=await api('gists/'+gist);try{far=JSON.parse(g.files[FILE]?.content||'{}').docs||{}}catch(e){throw Error('file')}}
+  if(merge(far)){all(1)}keep();const mine=pack();
+  if(!gist||!same(far,mine)){const body=JSON.stringify({description:'Petite pomme progress',public:false,files:{[FILE]:{content:JSON.stringify({docs:mine})}}});const g=await api(gist?'gists/'+gist:'gists',{method:gist?'PATCH':'POST',body});gist=g.id}
+  LS.set('pomme-gist',gist);online=true;note('');state('Synced at '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'.')}
+  catch(e){online=false;const m=e.code===401?'GitHub no longer accepts this key. Stop syncing, then add a new one.':e.code===403?'GitHub refused that. Check that the key has “gist” ticked.':e.code===404?(gist='',LS.set('pomme-gist',''),"Couldn't find or make the sync file. Check that the key has “gist” ticked, then try again."):"Couldn't reach GitHub. Your progress is safe here and will sync later.";state(m);note(m)}
+  finally{syncing=null;if(again){again=false;sync()}}})()}
+const state=t=>{$('gst').textContent=t;$('goff').hidden=!!key;$('gyes').hidden=!key};
+function standalone(){key=LS.get('pomme-key');gist=LS.get('pomme-gist');$('gs').hidden=false;local(key?'':'Saving on this device only. Turn on sync at the bottom of the page.');state('');sync();
+ setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>sync());addEventListener('online',()=>sync())}
+$('gon').onclick=async()=>{const k=$('gkey').value.trim();if(!k)return $('gkey').focus();key=k;state('Connecting…');await sync();if(online){LS.set('pomme-key',key);$('gkey').value='';toast('Syncing is on.')}else{const m=$('gst').textContent;key='';state(m)}};
+$('gnow').onclick=()=>sync();$('gno').onclick=()=>{key='';online=false;LS.set('pomme-key','');clearTimeout(pushT);state('Syncing is off. Your progress is still on this device.');note('Saving on this device only.')};
+$('xout').onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);toast('Copied. Paste it into the other version.')}catch(e){$('xin').value=t;$('xin').select();toast('Copy the code shown in the box.')}};
+$('xgo').onclick=()=>{if(!ready)return toast('One moment, still opening your progress.');let d;try{d=JSON.parse($('xin').value)}catch(e){}if(!d||typeof d!=='object'||!Object.keys(S).some(c=>d[c]))return toast("That isn't a progress code.");
+ for(const c in S)for(const[i,v]of Object.entries(d[c]||{})){if(!v||typeof v!=='object'||/\//.test(i))continue;const o=S[c][i];if(c==='days')save(c,i,{n:Math.max(+v.n||0,+o?.n||0)});else if(c==='prog'){const k={...o?.cards};for(const[x,y]of Object.entries(v.cards||{}))if(!k[x]||y.b>k[x].b)k[x]=y;save(c,i,{cards:k})}else if(!o||c==='settings')save(c,i,v)}
+ $('xin').value='';all();toast('Progress added.')};
+async function connect(){if(!window.claude?.use)return standalone();
+ const slow=setTimeout(()=>note('Still connecting to your saved progress…'),10000);let db=null;try{db=await claude.use('db')}catch(e){}
+ if(!db){clearTimeout(slow);return local('Saving in this browser only. Sign in to sync between devices.')}
+ const got={};for(const c in S)db.collection(c).onSnapshot(s=>{
+  const n={};s.docs.forEach(d=>n[d.id]=d.data());
+  for(const p in {...pend,...busy}){const[a,b]=p.split('/');if(a===c){if(S[c][b])n[b]=S[c][b];else delete n[b]}}
+  const ch=JSON.stringify(n)!==JSON.stringify(S[c]);S[c]=n;if(!s.metadata?.fromCache)got[c]=1;
+  if(!ready&&Object.keys(got).length===5){clearTimeout(slow);ready=true;store=(c,id,v)=>v?db.doc(c+'/'+id).set(v):db.doc(c+'/'+id).delete();note('');all()}else if(ready&&ch)all(1)},
+  ()=>{clearTimeout(slow);if(!ready){ready=true;all()}store=null;note("Couldn't open your saved progress, so changes aren't being saved. Reload to try again.")})}
+
+/* cards and schedule */
+const at=()=>{const u=S.settings.main?.unit||'2-14';return u==='done'?IDS.length:IDS.indexOf(u)},daily=()=>S.settings.main?.daily||20;
+const setMain=o=>save('settings','main',{unit:'2-14',daily:20,...S.settings.main,...o});
+const mine=()=>Object.entries(S.mywords).sort((a,b)=>b[1].t-a[1].t).map(([k,w])=>mk('mine',w.fr+(w.g?'*'+w.g:''),w.en,k));
+const st=c=>S.prog[c.u]?.cards?.[c.k],known=c=>(st(c)?.b||0)>1;
+const learned=()=>[...IDS.flatMap(u=>CARDS[u]),...mine()].filter(known).length;
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function deal(){const us=IDS.slice(0,at()+1).reverse();let p=scope==='all'?[...mine(),...us.flatMap(u=>CARDS[u])]:scope==='mine'?mine():CARDS[scope]||[];
+ if(mode==='gender')p=p.filter(c=>c.noun);const t=day(),due=mix(p.filter(c=>st(c)&&st(c).d<=t)),fresh=p.filter(c=>!st(c)),rest=mix(p.filter(c=>st(c)&&st(c).d>t));
+ const a=due.slice(0,8);a.push(...fresh.slice(0,12-a.length));a.push(...due.slice(8,20-a.length),...rest).valueOf();return mix(a.slice(0,12))}
+function mark(c,ok){const o=st(c),t=day();let b=o?.b||0;if(ok){if(!o||o.d<=t)b=Math.min(5,b+1);else{return count()}}else b=0;
+ save('prog',c.u,{cards:{...S.prog[c.u]?.cards,[c.k]:{b,d:day(ok?GAP[b]:0)}}});count()}
+const count=()=>save('days',day(),{n:(S.days[day()]?.n||0)+1});
+/* recorded voice: each mp3 holds many clips end to end; clips.json gives their byte lengths */
+const CL={},BUF={};let DICT=null,ctx=null,src=null,turn=0,dload=null;
+const cut=(file,ws,len)=>{let o=0;ws.forEach((w,i)=>{CL[w]??=[file,o,o+len[i]];o+=len[i]})};
+const clips=fetch('clips.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(c=>c.words.length&&cut(c.file,c.words,c.len));return Object.fromEntries(a.map(c=>[c.file,c.len]))}).catch(()=>null);
+const loadDict=()=>dload||=Promise.all([fetch('dict.json').then(r=>{if(!r.ok)throw 0;return r.json()}),clips]).then(([d,L])=>{d.forEach(e=>{e.b=bare(e.w);e.fb=e.f.map(bare);e.en=e.p.flatMap(p=>p[1]).flatMap(x=>x.toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]/g,' ').split(/[,;]/)).map(x=>' '+x.replace(/[^a-z'-]+/g,' ').trim()+' ')});if(L)for(let i=0;i<d.length;i+=150)cut('d'+i/150,d.slice(i,i+150).map(e=>e.w),L['d'+i/150]);DICT=d}).catch(e=>{dload=null;throw e});
+async function speak(t){const me=++turn;try{ctx||=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+ try{src?.stop()}catch(e){}window.speechSynthesis?.cancel();
+ try{await clips;let c=CL[t];if(!c){await loadDict();c=CL[t]||CL[t.replace(/^(le |la |l'|les |un |une )/i,'')]}if(!c)return device(t);
+  const all=await(BUF[c[0]]||=fetch('audio/'+c[0]+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));const b=await ctx.decodeAudioData(all.slice(c[1],c[2]));if(me!==turn)return;src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start()}
+ catch(e){const c=CL[t];if(c)delete BUF[c[0]];if(me===turn)device(t)}}
+function device(t){const s=window.speechSynthesis,vs=s?.getVoices()||[],v=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang));if(!s||vs.length&&!v)return toast('No recording for this one, and this device has no French voice.');const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;if(v)u.voice=v;s.speak(u)}
+const ear=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Hear ${esc(t)}"><svg><use href="#ear"/></svg></button>`;
+
+/* practice */
+function stage(){document.body.classList.toggle('playing',!!ses);const E=$('stage');
+ if(!ses){const nm=scope==='all'?'Everything so far':scope==='mine'?'My words':'Unit '+scope;
+  E.innerHTML=`<h2>Practice</h2><div class="modes">${Object.entries(MODES).map(([k,[a,b]])=>`<button id="m-${k}" data-mode="${k}" aria-pressed="${k===mode}">${a}<small>${b}</small></button>`).join('')}</div>
+  <div class="two"><label>Cards from<select id="scope"><option value="all">All so far</option><option value="mine">My words</option>${IDS.slice(0,at()+1).reverse().map(u=>`<option value="${u}">${u} ${esc(T[u][0])}</option>`).join('')}</select></label><label>Daily goal<select id="daily">${[10,20,30,50].map(n=>`<option value="${n}">${n} cards</option>`).join('')}</select></label></div>
+  <button class="go" id="start" ${ready?'':'disabled'}>${ready?'Start 12 cards':'Opening…'}</button>`;$('scope').value=scope;if(!$('scope').value)$('scope').value=scope='all';$('daily').value=daily();return}
+ const {q,i,ph}=ses,c=q[i];
+ if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${ses.miss.length?'Bien joué !':'Parfait !'}</div><p>${ses.first} of ${ses.n} right the first time.</p>${ses.miss.length?`<p class="ans">Look again at ${ses.miss.map(m=>`<b lang="fr">${esc(m)}</b>`).join(', ')}</p>`:''}</div><div class="two"><button id="home">Done</button><button class="go" id="start">12 more</button></div>`;return}
+ const m=ses.mode,ok=ses.ok;let mid,foot;
+ const res=ph?`<div class="ans"><b lang="fr">${esc(c.fr)}</b> means ${esc(c.en)}</div>${ses.msg?`<p>${esc(ses.msg)}</p>`:''}`:'';
+ if(m==='flash'){mid=`<div class="big" lang="fr">${esc(c.fr)}</div>${ear(c.fr)}${ph?`<div class="ans">${esc(c.en)}</div>`:''}`;foot=ph?`<div class="two"><button data-ans="0">Not yet</button><button class="go" data-ans="1">Got it</button></div>`:`<button class="go" id="flip">Show the meaning</button>`}
+ else if(m==='gender'){mid=`<div class="big" lang="fr">${ph?esc(c.fr):'… '+esc(c.noun)}</div>${ph?`<p class="ans">${ok?'Right':'Not this time'}: ${c.g==='m'?'masculine':'feminine'}, “${esc(c.en)}”</p>${ear(c.fr)}`:`<p>${esc(c.en)}</p>`}`;foot=ph?'<button class="go" id="next">Next</button>':'<div class="two"><button data-g="m" lang="fr">le (masculine)</button><button data-g="f" lang="fr">la (feminine)</button></div>'}
+ else{mid=m==='type'?`<div class="big">${esc(c.en)}</div>${ph?ear(c.fr):''}${res}`:`<div class="big">${ph?(ok?'Right':'Not quite'):'What do you hear?'}</div>${ear(c.fr).replace('Hear '+esc(c.fr),'Play again')}${res}`;
+  foot=ph?'<button class="go" id="next">Next</button>':`<form id="af"><label>In French<input id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row" lang="fr">${[...'éèêàçùîœ'].map(x=>`<button type="button" data-ch="${x}" style="padding:4px 0;width:44px">${x}</button>`).join('')}</div><button class="go">Check</button></form>`}
+ E.innerHTML=`<div class="top"><span>${Math.min(i+1,q.length)} of ${q.length}</span><button class="bare" id="home">Stop</button></div><div class="bar"><i style="width:${i/q.length*100}%"></i></div><div class="q" aria-live="polite">${mid}</div>${foot}`;
+ (E.querySelector('#ans')||E.querySelector('.go')||E.querySelector('[data-g]'))?.focus({preventScroll:true})}
+function start(){const q=deal();if(!q.length)return toast(scope==='mine'?'Save a word below first.':'No nouns here. Pick another set.');ses={mode,q,i:0,ph:0,n:q.length,first:0,miss:[],seen:{}};stage();hear()}
+const hear=()=>{if(ses?.mode==='listen'&&!ses.ph&&ses.q[ses.i])speak(ses.q[ses.i].fr)};
+function judge(ok,msg){const c=ses.q[ses.i],id=c.u+c.k;ses.ok=ok;ses.msg=msg||'';if(!ses.seen[id]){ses.seen[id]=1;if(ok)ses.first++}
+ if(!ok){if(!ses.miss.includes(c.fr))ses.miss.push(c.fr);ses.q.splice(Math.min(ses.i+4,ses.q.length),0,c)}mark(c,ok);apple()}
+const next=()=>{ses.i++;ses.ph=0;if(!ses.q[ses.i])units();stage();hear()};
+function check(v){const c=ses.q[ses.i],a=plain(v),b=plain(c.fr);if(!a)return;let ok=a===b,msg=ok?'Exactly right.':'';if(!ok&&bare(a)===bare(b)){ok=true;msg='Right, but check the accents.'}else if(!ok&&c.noun&&bare(a)===bare(c.noun))msg='Right word. Learn it with its article too.';else if(!ok)msg='You wrote “'+v.trim()+'”.';judge(ok,msg);ses.ph=1;stage()}
+
+/* drawing */
+const BITES=[[[206,128,42]],[[34,140,42]],[[190,196,42],[196,74,34]],[[50,200,42],[44,78,34]],[[176,136,42],[64,138,42],[160,100,22],[80,100,22],[160,186,26],[80,186,26]]];
+const ring=x=>BITES.map((b,i)=>`<g class="b" data-b="${i}">${b.map(([a,c,r])=>`<circle cx="${a}" cy="${c}" r="${r+x}"/><circle cx="${a+(a>120?-r*.6:r*.6)}" cy="${c-r*.55}" r="${r*.55+x}"/>`).join('')}</g>`).join('');
+$('mrb').innerHTML=ring(6);$('mfb').innerHTML=ring(0);$('mob').innerHTML=ring(-2.4);
+function apple(){const n=S.days[day()]?.n||0,d=daily(),k=Math.min(5,Math.floor(n/d*5));document.querySelectorAll('.b').forEach(e=>e.classList.toggle('on',+e.dataset.b<k));$('cnt').textContent=n+' of '+d+' cards';$('cap').textContent=n>=d?'Eaten to the core. À demain !':`Every ${d/5} cards takes a bite.`}
+const sky=(e,a)=>e.innerHTML=a.map(([s,x,y,w,f,r])=>`<svg style="left:${x}%;top:${y}%;width:${w}px;height:${w}px;transform:rotate(${r}deg)" fill="var(--${f})"><use href="#${s}"/></svg>`).join('');
+sky($('sky'),[['star',3,8,34,'star',-12],['spark',14,80,26,'pink',0],['shell',2,58,44,'pink',-18],['star',38,6,24,'pink',14],['star',43,82,32,'star',8],['spark',47,30,20,'star',0],['star',95,5,30,'star',20],['spark',94,88,24,'pink',0]]);
+sky($('sky3'),[['star',66,3,34,'star',-10],['bow',88,2,64,'pink',8],['spark',56,5,22,'pink',0],['shell',1,60,40,'pink',-14],['star',95,55,30,'star',12]]);
+sky($('sky2'),[['star',30,4,32,'star',-10],['shell',68,3,40,'pink',16],['spark',50,4,24,'pink',0],['star',95,60,30,'star',12],['spark',1,70,26,'pink',0],['star',20,93,28,'pink',6],['shell',72,92,40,'star',-12]]);
+const word=(c,x='')=>`<li>${ear(c.fr)}<div><b lang="fr">${esc(c.fr)}${c.g&&/^l'/.test(c.fr)?` <span style="font-weight:400">(${c.g})</span>`:''}</b><small>${esc(c.en)}</small></div>${known(c)?'<svg width="24" height="24" fill="var(--star)" role="img" aria-label="Learned"><use href="#star"/></svg>':''}${x}</li>`;
+function units(){const f=bare($('find').value),n=at();
+ $('unit').innerHTML=IDS.map(u=>`<option value="${u}">${u} ${esc(T[u][0])}</option>`).join('')+'<option value="done">Section 2 finished</option>';$('unit').value=IDS[n]||'done';
+ $('list').innerHTML=IDS.map((u,i)=>{let c=CARDS[u];if(f)c=c.filter(c=>bare(c.fr+' '+c.en).includes(f));if(!c.length)return'';
+  return`<details data-u="${u}" class="${i===n?'now':''}" ${f||open[u]?'open':''}><summary><span>${u}</span><span>${esc(T[u][0])}</span><small>${CARDS[u].filter(known).length}/${CARDS[u].length}</small></summary><ul class="w">${c.map(c=>word(c)).join('')}</ul><div class="row"><button class="go" data-prac="${u}">Practise this unit</button>${i===n?'':`<button data-cur="${u}">I'm on this one</button>`}</div></details>`}).join('')||'<p>No match in these units.</p>';
+ const m=mine();$('mylist').innerHTML=m.length?`<ul class="w" style="padding:0">${m.map(c=>word(c,`<button class="bare" data-delw="${esc(c.k)}" aria-label="Delete ${esc(c.fr)}">Delete</button>`)).join('')}</ul>`:'<div class="empty"><svg width="70" height="64" fill="var(--pink)" aria-hidden="true"><use href="#shell"/></svg><p>No saved words yet.</p></div>'}
+/* dictionary */
+let shown=20,hits=[];
+const KEY=[['ʁ','r in rouge, from the throat'],['y','u in tu: say ee with round lips'],['u','ou in vous'],['ø','eu in deux'],['œ','eu in sœur'],['ə','e in le'],['e','é in été'],['ɛ','è in père'],['ɔ','o in pomme'],['o','eau in beau'],['ɑ̃','an in blanc, through the nose'],['ɛ̃','in in vin, through the nose'],['ɔ̃','on in bon, through the nose'],['œ̃','un in brun, through the nose'],['ʃ','ch in chat'],['ʒ','j in je'],['ɲ','gn in montagne'],['j','y in yeux'],['ɥ','u in huit'],['w','ou in oui']];
+$('key').innerHTML=KEY.map(([a,b])=>`<span><b>${a}</b> ${b}</span>`).join('');
+$('az').innerHTML=[...'abcdefghijklmnopqrstuvwxyz'].map(c=>`<button data-az="${c}" aria-label="Words starting with ${c}">${c}</button>`).join('');
+const withArt=e=>!/noun/.test(e.p[0][0])||!/^[mf]$/.test(e.g)?e.w:/^[aeiouyœ]/.test(bare(e.w))?"l'"+e.w:/^h/i.test(e.w)?(e.g==='m'?'un ':'une ')+e.w:(e.g==='m'?'le ':'la ')+e.w;
+const G={m:'masculine',f:'feminine','m/f':'masculine or feminine'};
+const entry=(e,q)=>{const via=q&&e.b!==q&&e.f.find(f=>bare(f)===q),fr=withArt(e),has=Object.values(S.mywords).some(w=>w.fr===fr);
+ return`<article class="e"><header><h3 lang="fr">${esc(e.w)}</h3>${ear(e.w)}<span class="ipa">/${esc(e.i)}/</span>${e.g?`<em>${G[e.g]}</em>`:''}<button data-keep="${esc(e.w)}" ${has||!ready?'disabled':''}>${has?'Saved':'Add to my words'}</button></header>${via?`<p><b lang="fr">${esc(via)}</b> is a form of <b lang="fr">${esc(e.w)}</b>.</p>`:''}<dl>${e.p.map(([p,x])=>`<dt>${esc(p)}</dt><dd>${x.length>1?`<ol>${x.map(y=>`<li>${esc(y)}</li>`).join('')}</ol>`:esc(x[0])}</dd>`).join('')}</dl></article>`};
+function find(reset){if(reset)shown=20;const raw=$('dq').value,q=bare(raw);if(!DICT){$('dn').textContent='Opening the dictionary…';loadDict().then(()=>find()).catch(()=>$('dn').textContent="The dictionary didn't load. Check your connection and reload.");return}
+ if(!q){const pool=DICT.filter(e=>e.r<1800&&e.p[0][0]==='noun'&&/^[mf]$/.test(e.g)),d=new Date,n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);hits=[];$('dn').textContent='Word of the day';$('dl').innerHTML=entry(pool[n*7919%pool.length]);$('dm').hidden=true;return}
+ const az=/^[a-z]$/.test(q),en=' '+q.replace(/^to /,'')+' ',acc=plain(raw),R=[];
+ for(const e of DICT){let s=0;if(az){if(e.b[0]===q)s=1}else if(e.b===q)s=plain(e.w)===acc?100:95;else if(e.fb.includes(q))s=e.f.some(f=>plain(f)===acc)?90:80;
+  if(!az){const i=e.en.findIndex(x=>x.includes(en));if(i>=0){const x=e.en[i],t=x.replace(/^ to /,' ').replace(/^ (the|a|an) /,' ');s=Math.max(s,t===en?86-Math.min(i,9)*2:t.startsWith(en)?64-i:44-i)}if(!s&&q.length>1&&e.b.startsWith(q))s=60;else if(!s&&q.length>3&&e.b.includes(q))s=20}
+  if(s)R.push([s-(az?0:e.r/700),e])}
+ if(!az)R.sort((a,b)=>b[0]-a[0]);hits=R.map(x=>x[1]);
+ $('dn').textContent=hits.length?hits.length+(hits.length===1?' word':' words'):`Nothing for “${raw.trim()}”. Try the basic form, or fewer letters.`;$('dl').innerHTML=hits.slice(0,shown).map(e=>entry(e,q)).join('');$('dm').hidden=hits.length<=shown}
+const PRE={section:{name:'Finish Section 2',kind:'section',target:30,unit:'units'},words:{name:'Learn 300 French words',kind:'words',target:300,unit:'words'}};
+const cur=g=>Math.min(g.target,g.kind==='section'?Math.max(0,at()-10):g.kind==='words'?learned():g.cur||0);
+function goals(){const a=Object.entries(S.goals).sort((x,y)=>(cur(x[1])>=x[1].target)-(cur(y[1])>=y[1].target)||x[1].t-y[1].t),has=k=>a.some(g=>g[1].kind===k),foc=document.activeElement?.id;
+ const pre=Object.entries(PRE).filter(([k])=>!has(k)).map(([k,p])=>`<button data-pre="${k}" ${ready?'':'disabled'}>${p.name}</button>`).join('');
+ $('add').disabled=!ready;
+ $('gl').innerHTML=a.map(([id,g])=>{const c=cur(g),pc=c/g.target*100,done=c>=g.target,dl=g.by?Math.round((new Date(g.by+'T00:00')-new Date(day()+'T00:00'))/864e5):null;
+  const when=done?'Finished. Bravo !':dl===null?'':dl<0?'The date has passed. Edit it if you need longer.':dl===0?'Due today':dl+(dl===1?' day left':' days left');
+  const W='M4 27C24 2 44 2 64 27S104 52 124 27 164 2 184 27 224 52 244 27 284 2 304 27 344 52 364 27 384 6 396 20';
+  return`<article class="g"><div class="t"><h3>${esc(g.name)}</h3><div class="n">${c} / ${g.target}</div></div><svg viewBox="0 0 400 54" preserveAspectRatio="none" role="img" aria-label="${Math.round(pc)}% done"><g fill="none" stroke-linecap="round"><path d="${W}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>${pc?`<path d="${W}" pathLength="100" stroke="var(--line)" stroke-width="12" stroke-dasharray="${pc} 200"/><path d="${W}" pathLength="100" stroke="var(--red)" stroke-width="9" stroke-dasharray="${pc} 200"/><path d="${W}" pathLength="100" stroke="var(--flesh)" stroke-width="2" stroke-dasharray="${pc} 200" transform="translate(0 2.500)"/>`:''}</g></svg>
+  <div class="row"><p>${esc([g.kind?(g.kind==='section'?'Follows the unit you’re on':'Counts words you got right on two separate days'):g.unit,when].filter(Boolean).join(' · '))}</p>${g.kind?'':`<button id="dn-${id}" data-step="-1" data-id="${id}" aria-label="One less" ${c?'':'disabled'}>−1</button><button id="up-${id}" class="go" data-step="1" data-id="${id}" aria-label="One more" ${done?'disabled':''}>+1</button>`}<button data-edit="${id}">Edit</button><button class="bare" data-delg="${id}">Delete</button></div></article>`}).join('')
+  +(a.length?(pre?`<div class="row">${pre}</div>`:''):`<div class="g" style="text-align:center"><svg style="width:120px;height:84px;margin:auto" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><h3>What are you working towards?</h3><p style="margin:8px 0 14px">Start with a French goal that fills itself in, or make your own.</p><div class="row" style="justify-content:center">${pre}</div></div>`);
+ if(foc)$(foc)?.focus({preventScroll:true})}
+function form(id){editing=id||null;const g=S.goals[id]||{name:'',target:10,unit:'',cur:0,by:''};$('gf').hidden=false;$('gt').textContent=id?'Edit goal':'New goal';$('gname').value=g.name;$('gtar').value=g.target;$('gunit').value=g.unit||'';$('gcur').value=g.cur||0;$('gby').value=g.by||'';for(const i of['gunit','gcur'])$(i).closest('label').hidden=!!g.kind;$('gtar').disabled=g.kind==='section';$('gname').focus();$('gf').scrollIntoView({block:'nearest'})}
+function toast(t,f){undo=f||null;$('toast').hidden=false;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)}
+function show(){view={'#goals':'goals','#dictionary':'dictionary'}[location.hash]||'french';for(const[k,n,v]of[['vf','nf','french'],['vd','nd','dictionary'],['vg','ng','goals']]){$(k).hidden=view!==v;if(view===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}if(view==='dictionary')find()}
+function all(sync){apple();units();goals();if(view==='dictionary'&&DICT)find();if(!ses||!sync)stage()}
+
+/* day and night */
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');let look='';try{look=localStorage.getItem('pomme-look')||''}catch(e){}
+const dark=()=>look?look==='dark':root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const paint=()=>{root.style.colorScheme=look;$('mode').textContent=dark()?'Day':'Night'};
+$('mode').onclick=()=>{look=dark()?'light':'dark';try{localStorage.setItem('pomme-look',look)}catch(e){}paint()};
+mq.addEventListener('change',paint);const themeWatch=new MutationObserver(paint);themeWatch.observe(root,{attributeFilter:['data-theme']});
+
+/* events */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.say)speak(d.say);else if(d.mode){mode=d.mode;stage();$('m-'+mode).focus()}
+ else if(b.id==='start')start();else if(b.id==='home'){ses=null;units();stage()}
+ else if(b.id==='flip'){ses.ph=1;stage()}else if(d.ans){judge(d.ans==='1');next()}
+ else if(d.g){judge(d.g===ses.q[ses.i].g);ses.ph=1;stage()}else if(b.id==='next')next();
+ else if(d.ch){const a=$('ans');a.setRangeText(d.ch,a.selectionStart,a.selectionEnd,'end');a.focus()}
+ else if(!ready&&(d.prac||d.cur||d.delw))toast('One moment, still opening your progress.');
+ else if(d.prac){scope=d.prac;if(IDS.indexOf(scope)>at()){setMain({unit:scope});units();goals()}start();document.querySelector('.hero').scrollIntoView()}
+ else if(d.cur){setMain({unit:d.cur});ses||stage();units();goals()}
+ else if(d.delw){const w=S.mywords[d.delw];save('mywords',d.delw);units();toast('Word deleted.',()=>{save('mywords',d.delw,w);units()})}
+ else if(d.az){$('dq').value=d.az;find(1)}
+ else if(b.id==='dm'){shown+=30;find()}
+ else if(d.keep){const e=DICT.find(e=>e.w===d.keep),en=e.p[0][1][0].replace(/\([^)]*\)|\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim()||e.p[0][1][0];save('mywords','w'+Date.now().toString(36),{fr:withArt(e),g:e.g.length===1?e.g:'',en:en.slice(0,120),t:Date.now()});b.disabled=true;b.textContent='Saved';units();toast('Added to your cards.')}
+ else if(d.pre){save('goals','g'+Date.now().toString(36),{...PRE[d.pre],t:Date.now()});goals()}
+ else if(d.step){const g=S.goals[d.id];save('goals',d.id,{...g,cur:Math.max(0,Math.min(g.target,(g.cur||0)+ +d.step))});goals()}
+ else if(d.edit)form(d.edit);
+ else if(d.delg){const g=S.goals[d.delg];if(editing===d.delg){editing=null;$('gf').hidden=true}save('goals',d.delg);goals();toast('Goal deleted.',()=>{save('goals',d.delg,g);goals()})}
+ else if(b.id==='add')form();else if(b.id==='gx')$('gf').hidden=true;
+ else if(b.parentNode.id==='toast'){undo?.();$('toast').hidden=true}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+ if(f==='af')check($('ans').value);
+ if(f==='wf'){if(!ready)return toast('One moment, still opening your progress.');const fr=$('wfr').value.trim().replace(/[’]/g,"'").replace(/\*/g,''),en=$('wen').value.trim();if(!fr||!en)return;save('mywords','w'+Date.now().toString(36),{fr,en,t:Date.now()});$('wf').reset();units();$('wfr').focus()}
+ if(f==='gf'){const o=S.goals[editing]||{t:Date.now()},target=Math.max(1,Math.round(+$('gtar').value||1)),name=$('gname').value.trim();if(!name)return $('gname').focus();save('goals',editing||'g'+Date.now().toString(36),{...o,name,target,unit:$('gunit').value.trim(),cur:Math.min(target,Math.max(0,Math.round(+$('gcur').value||0))),by:$('gby').value});$('gf').hidden=true;editing=null;goals()}});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='scope')scope=v;if(i==='daily'||i==='unit'){if(!ready)return all();if(i==='daily'){setMain({daily:+v});apple()}else{setMain({unit:v});ses||stage();units();goals()}}});
+$('find').addEventListener('input',units);$('dq').addEventListener('input',()=>find(1));
+$('list').addEventListener('toggle',e=>{if(!$('find').value)open[e.target.dataset.u]=e.target.open},true);
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){apple();goals()}});
+
+const DR=['dq','wfr','wen','find','gname','gtar','gunit','gcur','gby'];
+function boot(d){d=d||{};if(d.ses)ses=d.ses;mode=d.mode||mode;scope=d.scope||scope;paint();show();all();if(d.form){editing=d.editing||null;$('gf').hidden=false;$('gt').textContent=editing?'Edit goal':'New goal'}for(const i of DR)if(d.v?.[i])$(i).value=d.v[i];if(d.v?.find)units();if(d.v?.dq&&view==='dictionary')find();if(d.ans&&$('ans'))$('ans').value=d.ans;connect()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({ses,mode,scope,editing,form:!$('gf').hidden,ans:$('ans')?.value||'',v:Object.fromEntries(DR.map(i=>[i,$(i).value]))}));
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>
