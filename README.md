@@ -1,6 +1,6 @@
 # Petite pomme
 
-French flashcards, a French–English dictionary with sound, and a goal tracker. Plain HTML, with no build step.
+French flashcards, a French–English dictionary with sound, a goal tracker, and notes with reminders. Plain HTML, with no build step.
 
 - `index.html`: the whole app
 - `dict.json`: 6,100 dictionary words
