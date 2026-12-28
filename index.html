@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Petite pomme</title>
-<meta name="claude:search" content="A French revision app with a goal tracker, a notes and to-do list with reminders, and a searchable French-English dictionary with recorded pronunciation. Flashcards, le or la, typing and listening practice for beginner units, with words coming back on a schedule and an apple that gets eaten as the daily card goal fills. Hand-drawn stationery look: butter yellow, blue polka dots and gingham by day, black sky and stars by night. Also: vocabulary trainer, spaced repetition, Duolingo companion, goal list.">
+<meta name="claude:search" content="A French revision app with a goal tracker, a notes and to-do list with reminders, and a searchable French-English dictionary with recorded pronunciation. Grammar notes with practice questions, flashcards, le or la, typing and listening practice for beginner units, with words coming back on a schedule and an apple that gets eaten as the daily card goal fills. Hand-drawn stationery look: butter yellow, blue polka dots and gingham by day, black sky and stars by night. Also: vocabulary trainer, spaced repetition, Duolingo companion, goal list.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Petite pomme">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Patrick+Hand&display=swap">
@@ -45,13 +45,13 @@ h1{font-size:34px;margin-right:auto}
 nav{display:flex;gap:6px}nav a{color:inherit;text-decoration:none;font-weight:600;padding:9px 14px;border:1.6px solid transparent;border-radius:16px 13px 17px 12px}nav a[aria-current]{border-color:var(--line);background:var(--yellow)}
 #note{font-size:14px;padding-bottom:10px;color:var(--soft)}
 #nb{display:inline-block;min-width:21px;margin-left:5px;padding:0 5px;border-radius:11px;background:var(--btn);color:var(--on);font-size:13px;line-height:21px;text-align:center}
-@media(max-width:620px){header nav{width:100%;justify-content:space-between;gap:0}header nav a{padding:9px 8px}}
+@media(max-width:620px){header nav{width:100%;justify-content:space-between;gap:0;flex-wrap:wrap}header nav a{padding:9px 5px;font-size:14px;position:relative}#nb{position:absolute;top:-7px;right:-5px}}
 .rem{background:var(--pink);color:#54121f;border-block:1.6px solid var(--line)}.rem .in>div{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:10px}.rem p{flex:1 1 220px;overflow-wrap:anywhere}.rem button{color:var(--ink)}.rem button.go{background:#a8162c;border-color:#a8162c;color:#fff8e2}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
 </style>
 <div class="ging"></div>
 <header><div class="in"><h1>Petite pomme</h1>
-<nav aria-label="Sections"><a href="#french" id="nf">French</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals</a><a href="#notes" id="nn">Notes<b id="nb" hidden></b></a></nav>
+<nav aria-label="Sections"><a href="#french" id="nf">French</a><a href="#grammar" id="ngr">Grammar</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals</a><a href="#notes" id="nn">Notes<b id="nb" hidden></b></a></nav>
 <button id="mode" aria-label="Switch between day and night">Night</button></div>
 <div class="in"><p id="note" role="status">Opening your saved progress…</p></div></header>
 <section class="rem" id="rem" aria-label="Reminders" aria-live="polite" hidden><div class="in"></div></section>
@@ -118,6 +118,24 @@ form{display:grid;gap:12px}
 <section class="mine"><div class="in"><div><h2>Words from Duolingo</h2><p style="margin:8px 0 16px">Missed something in a lesson? Save it here, or from the dictionary, and it joins your cards.</p>
 <form id="wf"><label>French<input id="wfr" required maxlength="120" lang="fr" autocomplete="off" placeholder="la rentrée"></label><label>English<input id="wen" required maxlength="120" autocomplete="off" placeholder="back to school"></label><button class="go">Save word</button></form></div>
 <div id="mylist"></div></div></section>
+</div>
+
+<div id="vgr" hidden>
+<style>
+#gstage{background:var(--card);border:1.6px solid var(--line);border-radius:26px 22px 28px 20px;padding:clamp(18px,3vw,28px);min-height:360px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.gin{max-width:720px!important;position:relative;padding-block:clamp(22px,4vw,44px)}
+.gin h2{margin-bottom:6px}.gin>p{margin-bottom:16px}
+.gap{display:inline-block;min-width:64px;border-bottom:3px solid var(--red);text-align:center}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opts button{font-size:18px}.why{background:var(--yellow);border-radius:16px;padding:10px 16px;font-size:16px;max-width:480px}
+#gt2{display:grid;gap:10px}.gg{font-size:28px;margin:26px 0 10px}.gg:first-child{margin-top:0}
+.lesson{padding:0 clamp(14px,3vw,22px) 16px;display:grid;gap:12px}.lesson ul{margin:0;padding-left:20px}.lesson table{border-collapse:separate;border-spacing:0;width:100%;border:1.6px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.lesson th{background:var(--pink);color:#54121f;text-align:left;font-weight:600}.lesson th,.lesson td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}.lesson tr:last-child td{border-bottom:0}.lesson td:first-child{color:var(--soft)}
+.lesson .w{padding:0}.watch{border:1.6px dashed var(--line);border-radius:14px;padding:10px 14px}
+@media(max-width:620px){.lesson table.wide{font-size:13px}.wide th,.wide td{padding:8px 4px}}
+</style>
+<section class="hero" style="overflow:hidden"><div class="sky" aria-hidden="true" id="sky5"></div><div class="in gin" style="display:block"><h2>Grammar</h2><p id="gsum"></p><div id="gstage"></div></div></section>
+<section class="units"><div class="in"><div class="row" style="margin-bottom:18px"><h2 style="margin-right:auto">Your notes</h2><button id="gall">Open all</button></div><div id="gt2"></div></div></section>
 </div>
 
 <div id="vd" hidden>
@@ -202,6 +220,7 @@ textarea{font:inherit;font-size:17px;line-height:32px;color:inherit;width:100%;m
 <div class="ging"></div>
 <div id="toast" role="status" hidden><span></span><button class="bare">Undo</button></div>
 
+<script src="grammar.js"></script>
 <script>
 {
 const T={
@@ -366,6 +385,7 @@ const sky=(e,a)=>e.innerHTML=a.map(([s,x,y,w,f,r])=>`<svg style="left:${x}%;top:
 sky($('sky'),[['star',3,8,34,'star',-12],['spark',14,80,26,'pink',0],['shell',2,58,44,'pink',-18],['star',38,6,24,'pink',14],['star',43,82,32,'star',8],['spark',47,30,20,'star',0],['star',95,5,30,'star',20],['spark',94,88,24,'pink',0]]);
 sky($('sky3'),[['star',66,3,34,'star',-10],['bow',88,2,64,'pink',8],['spark',56,5,22,'pink',0],['shell',1,60,40,'pink',-14],['star',95,55,30,'star',12]]);
 sky($('sky4'),[['star',38,2,32,'star',-10],['spark',58,4,24,'pink',0],['bow',86,2,66,'pink',8],['star',96,46,28,'star',14],['shell',1,72,38,'pink',-14]]);
+sky($('sky5'),[['star',62,3,30,'star',-10],['bow',88,3,62,'pink',8],['spark',4,64,26,'pink',0],['star',95,58,30,'star',12],['shell',1,86,36,'pink',-14]]);
 sky($('sky2'),[['star',30,4,32,'star',-10],['shell',68,3,40,'pink',16],['spark',50,4,24,'pink',0],['star',95,60,30,'star',12],['spark',1,70,26,'pink',0],['star',20,93,28,'pink',6],['shell',72,92,40,'star',-12]]);
 const word=(c,x='')=>`<li>${ear(c.fr)}<div><b lang="fr">${esc(c.fr)}${c.g&&/^l'/.test(c.fr)?` <span style="font-weight:400">(${c.g})</span>`:''}</b><small>${esc(c.en)}</small></div>${known(c)?'<svg width="24" height="24" fill="var(--star)" role="img" aria-label="Learned"><use href="#star"/></svg>':''}${x}</li>`;
 function units(){const f=bare($('find').value),n=at();
@@ -402,6 +422,26 @@ function goals(){const a=Object.entries(S.goals).sort((x,y)=>(cur(x[1])>=x[1].ta
   <div class="row"><p>${esc([g.kind?(g.kind==='section'?'Follows the unit you’re on':'Counts words you got right on two separate days'):g.unit,when].filter(Boolean).join(' · '))}</p>${g.kind?'':`<button id="dn-${id}" data-step="-1" data-id="${id}" aria-label="One less" ${c?'':'disabled'}>−1</button><button id="up-${id}" class="go" data-step="1" data-id="${id}" aria-label="One more" ${done?'disabled':''}>+1</button>`}<button data-edit="${id}">Edit</button><button class="bare" data-delg="${id}">Delete</button></div></article>`}).join('')
   +(a.length?(pre?`<div class="row">${pre}</div>`:''):`<div class="g" style="text-align:center"><svg style="width:120px;height:84px;margin:auto" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><h3>What are you working towards?</h3><p style="margin:8px 0 14px">Start with a French goal that fills itself in, or make your own.</p><div class="row" style="justify-content:center">${pre}</div></div>`);
  if(foc)$(foc)?.focus({preventScroll:true})}
+/* grammar */
+let gs=null,gset='all';const GT=GRAMMAR.flatMap(g=>g[1]),GQ=GT.flatMap(t=>t.q.map((x,i)=>({u:'grammar',k:t.k+'_'+i,t,x,fr:gFull(x)})));
+const gb=c=>st(c)?.b||0,gok=t=>GQ.filter(c=>c.t===t&&gb(c)>0).length;
+function gsum(){const n=GQ.filter(c=>gb(c)>0).length;$('gsum').textContent=`${GT.length} rules from units 2-1 to 2-15. You have ${n} of ${GQ.length} questions right so far.`;for(const t of GT){const e=$('gc-'+t.k);if(e)e.textContent=gok(t)+'/'+t.q.length}}
+const tone=h=>h.replace(/<(?!\/?[bi]>)/g,'&lt;');
+$('gt2').innerHTML=GRAMMAR.map(([g,l])=>`<h3 class="gg">${g}</h3>`+l.map(t=>`<details id="r-${t.k}"><summary><span>${t.u}</span><span>${esc(t.t)}</span><small id="gc-${t.k}"></small></summary><div class="lesson"><ul>${t.n.map(x=>`<li>${tone(x)}</li>`).join('')}</ul><div class="scroll"><table class="${t.tb[0].length>4?'wide':''}"><thead><tr>${t.tb[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.tb.slice(1).map(w=>`<tr>${w.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><ul class="w">${t.ex.map(([a,b])=>`<li>${ear(a)}<div><b lang="fr">${esc(a)}</b><small>${esc(b)}</small></div></li>`).join('')}</ul><p class="watch"><b>Watch out:</b> ${esc(t.w)}</p><button class="go" data-gp="${t.k}" style="justify-self:start">Practise this rule</button></div></details>`).join('')).join('');
+function gstart(k){gset=k;const t=day(),p=k==='all'?GQ:GQ.filter(c=>c.t.k===k),due=mix(p.filter(c=>st(c)&&st(c).d<=t)),fresh=mix(p.filter(c=>!st(c))),rest=mix(p.filter(c=>st(c)&&st(c).d>t));
+ const q=mix([...due.slice(0,6),...fresh,...due.slice(6),...rest].slice(0,k==='all'?10:p.length));gs={q:q.map(c=>c.k),i:0,ph:0,n:q.length,first:0,seen:{},miss:[]};gstage()}
+const gcur=()=>GQ.find(c=>c.k===gs.q[gs.i]);
+function gstage(){const E=$('gstage');
+ if(!gs){E.innerHTML=`<div class="q"><svg width="80" height="80" fill="var(--star)" aria-hidden="true"><use href="#star"/></svg><div class="big">Mixed practice</div><p>10 questions from all your rules. The ones you miss come back sooner.</p></div><button class="go" data-gp="all" ${ready?'':'disabled'}>${ready?'Start 10 questions':'Opening…'}</button>`;return}
+ const c=gcur();
+ if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${gs.miss.length?'Bien joué !':'Parfait !'}</div><p>${gs.first} of ${gs.n} right the first time.</p>${gs.miss.length?`<p>Rules to read again:</p><div class="row" style="justify-content:center">${gs.miss.map(k=>`<button data-rule="${k}">${esc(GT.find(t=>t.k===k).t)}</button>`).join('')}</div>`:''}</div><div class="two"><button data-gend="1">Done</button><button class="go" data-gp="${gset}">Practise again</button></div>`;return}
+ const[p,o,a,en,why]=c.x,ph=gs.ph,hint=(p.match(/\(([^)]*)\)/)||[])[1],[l,z]=p.replace(/\s*\([^)]*\)/,'').split('___');
+ const sen=ph?esc(l)+`<b style="color:var(--red)">${esc(a.trim())}</b>`+esc(/'$/.test(a)?z.trimStart():/ $/.test(a)?' '+z:z):esc(l)+'<span class="gap" role="img" aria-label="blank">&nbsp;</span>'+esc(z);
+ E.innerHTML=`<div class="top"><span>${gs.i+1} of ${gs.q.length}</span><button class="bare" data-gend="1">Stop</button></div><div class="bar"><i style="width:${gs.i/gs.q.length*100}%"></i></div><div class="q" aria-live="polite">${ph?`<p><b>${gs.ok?'Right':'Not this time'}</b>${gs.msg?'. '+esc(gs.msg):''}</p>`:''}<div class="big" lang="fr">${sen}</div><p>${esc(en)}</p>${!ph&&hint?`<p>Use: <b>${esc(hint)}</b></p>`:''}${ph?ear(c.fr)+`<p class="why">${esc(why)}</p>`:''}</div>`+
+ (ph?`<div class="two"><button data-rule="${c.t.k}">Read the rule</button><button class="go" id="gnext">Next</button></div>`:o?`<div class="opts" lang="fr">${o.split('/').map(x=>`<button data-go="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div>`:`<form id="gaf"><label>Fill the blank<input id="gans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row">${[...'éèêàçùî'].map(x=>`<button type="button" data-gch="${x}" style="padding:4px 0;width:40px">${x}</button>`).join('')}</div><button class="go">Check</button></form>`);
+ (E.querySelector('#gans')||E.querySelector('#gnext'))?.focus({preventScroll:true})}
+function ganswer(v,typed){const c=gcur(),a=plain(c.x[2]),b=plain(v);if(!b)return;let ok=a===b;gs.msg='';if(!ok&&typed&&bare(a)===bare(b)){if(b.length>2){ok=true;gs.msg='Check the accents'}}if(!ok&&typed)gs.msg='You wrote “'+v.trim()+'”';
+ gs.ok=ok;gs.ph=1;if(!gs.seen[c.k]){gs.seen[c.k]=1;if(ok)gs.first++}if(!ok){if(!gs.miss.includes(c.t.k))gs.miss.push(c.t.k);gs.q.splice(Math.min(gs.i+4,gs.q.length),0,c.k)}mark(c,ok);apple();gsum();gstage()}
 /* notes and reminders */
 let nedit=null,rems='';const told={};
 const REM={d:[['','No reminder'],['0','At the time'],['60','1 hour before'],['1440','1 day before']],u:[['','No reminder'],['day','Every day until done'],['week','Every week until done']]};
@@ -434,8 +474,8 @@ setInterval(()=>{if(ready){remind()}},20000);
 let today=day();setInterval(()=>{if(today!==day()){today=day();all(1)}},60000);
 function form(id){editing=id||null;const g=S.goals[id]||{name:'',target:10,unit:'',cur:0,by:''};$('gf').hidden=false;$('gt').textContent=id?'Edit goal':'New goal';$('gname').value=g.name;$('gtar').value=g.target;$('gunit').value=g.unit||'';$('gcur').value=g.cur||0;$('gby').value=g.by||'';for(const i of['gunit','gcur'])$(i).closest('label').hidden=!!g.kind;$('gtar').disabled=g.kind==='section';$('gname').focus();$('gf').scrollIntoView({block:'nearest'})}
 function toast(t,f){undo=f||null;$('toast').hidden=false;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)}
-function show(){view={'#goals':'goals','#dictionary':'dictionary','#notes':'notes'}[location.hash]||'french';for(const[k,n,v]of[['vf','nf','french'],['vd','nd','dictionary'],['vg','ng','goals'],['vn','nn','notes']]){$(k).hidden=view!==v;if(view===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}if(view==='dictionary')find()}
-function all(sync){apple();units();goals();notes();remind();if(view==='dictionary'&&DICT)find();if(!ses||!sync)stage()}
+function show(){view={'#goals':'goals','#dictionary':'dictionary','#notes':'notes','#grammar':'grammar'}[location.hash]||'french';for(const[k,n,v]of[['vf','nf','french'],['vgr','ngr','grammar'],['vd','nd','dictionary'],['vg','ng','goals'],['vn','nn','notes']]){$(k).hidden=view!==v;if(view===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}if(view==='dictionary')find()}
+function all(sync){apple();units();goals();gsum();if(!gs||!sync)gstage();notes();remind();if(view==='dictionary'&&DICT)find();if(!ses||!sync)stage()}
 
 /* day and night */
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');let look='';try{look=localStorage.getItem('pomme-look')||''}catch(e){}
@@ -455,6 +495,11 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(
  else if(d.prac){scope=d.prac;if(IDS.indexOf(scope)>at()){setMain({unit:scope});units();goals()}start();document.querySelector('.hero').scrollIntoView()}
  else if(d.cur){setMain({unit:d.cur});ses||stage();units();goals()}
  else if(d.delw){const w=S.mywords[d.delw];save('mywords',d.delw);units();toast('Word deleted.',()=>{save('mywords',d.delw,w);units()})}
+ else if(d.gp){if(!ready)return toast('One moment, still opening your progress.');gstart(d.gp);$('gstage').scrollIntoView({block:'start'})}
+ else if(d.go)ganswer(d.go);else if(b.id==='gnext'){gs.i++;gs.ph=0;gstage()}else if(d.gend){gs=null;gstage()}
+ else if(d.rule){const e=$('r-'+d.rule);e.open=true;e.scrollIntoView({block:'start'})}
+ else if(b.id==='gall'){const l=[...$('gt2').querySelectorAll('details')],o=!l.every(e=>e.open);l.forEach(e=>e.open=o);b.textContent=o?'Close all':'Open all'}
+ else if(d.gch){const a=$('gans');a.setRangeText(d.gch,a.selectionStart,a.selectionEnd,'end');a.focus()}
  else if(d.nd){$('nd1').value=d.nd==='x'?'':day(+d.nd);if(d.nd==='x')$('nh').value='';remOpts()}
  else if(d.tick)nset(d.tick,{done:S.notes[d.tick].done?0:Date.now(),snz:0})
  else if(d.snz)nset(d.snz,{snz:Date.now()+36e5});else if(d.ok)nset(d.ok,{seen:Date.now(),snz:0})
@@ -472,6 +517,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(
  else if(b.id==='add')form();else if(b.id==='gx')$('gf').hidden=true;
  else if(b.parentNode.id==='toast'){undo?.();$('toast').hidden=true}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
+ if(f==='gaf')ganswer($('gans').value,1);
  if(f==='af')check($('ans').value);
  if(f==='wf'){if(!ready)return toast('One moment, still opening your progress.');const fr=$('wfr').value.trim().replace(/[’]/g,"'").replace(/\*/g,''),en=$('wen').value.trim();if(!fr||!en)return;save('mywords','w'+Date.now().toString(36),{fr,en,t:Date.now()});$('wf').reset();units();$('wfr').focus()}
  if(f==='nf2'){if(!ready)return toast('One moment, still opening your notes.');let date=$('nd1').value;const time=$('nh').value,rem=$('nr').value,raw=$('nt').value.trim();if(!raw)return $('nt').focus();if(time&&!date){date=day();if(new Date(date+'T'+time)<new Date)date=day(1)}
@@ -486,8 +532,8 @@ addEventListener('hashchange',()=>{show();scrollTo(0,0)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){apple();goals();notes();remind()}});
 
 const DR=['nt','nd1','nh','dq','wfr','wen','find','gname','gtar','gunit','gcur','gby'];
-function boot(d){d=d||{};remOpts();nedit=d.nedit||null;nlabels();if(d.ses)ses=d.ses;mode=d.mode||mode;scope=d.scope||scope;paint();show();all();if(d.form){editing=d.editing||null;$('gf').hidden=false;$('gt').textContent=editing?'Edit goal':'New goal'}for(const i of DR)if(d.v?.[i])$(i).value=d.v[i];if(d.v?.nt){remOpts(d.nr)}if(d.v?.find)units();if(d.v?.dq&&view==='dictionary')find();if(d.ans&&$('ans'))$('ans').value=d.ans;connect()}
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({ses,mode,scope,editing,nedit,nr:$('nr').value,form:!$('gf').hidden,ans:$('ans')?.value||'',v:Object.fromEntries(DR.map(i=>[i,$(i).value]))}));
+function boot(d){d=d||{};remOpts();nedit=d.nedit||null;nlabels();if(d.ses)ses=d.ses;if(d.gs){gs=d.gs;gset=d.gset||'all'}mode=d.mode||mode;scope=d.scope||scope;paint();show();all();if(d.form){editing=d.editing||null;$('gf').hidden=false;$('gt').textContent=editing?'Edit goal':'New goal'}for(const i of DR)if(d.v?.[i])$(i).value=d.v[i];if(d.v?.nt){remOpts(d.nr)}if(d.v?.find)units();if(d.v?.dq&&view==='dictionary')find();if(d.ans&&$('ans'))$('ans').value=d.ans;connect()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({gs,gset,ses,mode,scope,editing,nedit,nr:$('nr').value,form:!$('gf').hidden,ans:$('ans')?.value||'',v:Object.fromEntries(DR.map(i=>[i,$(i).value]))}));
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
 </script>

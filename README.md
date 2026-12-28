@@ -3,6 +3,7 @@
 French flashcards, a French–English dictionary with sound, a goal tracker, and notes with reminders. Plain HTML, with no build step.
 
 - `index.html`: the whole app
+- `grammar.js`: grammar notes and practice questions
 - `dict.json`: 6,100 dictionary words
 - `clips.json`, `audio/`: recorded pronunciation; `clips.json` gives each clip's length in bytes
 
