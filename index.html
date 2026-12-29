@@ -51,12 +51,14 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-a
 </style>
 <div class="ging"></div>
 <header><div class="in"><h1>Petite pomme</h1>
-<nav aria-label="Sections"><a href="#french" id="nf">French</a><a href="#plan" id="np">Plan</a><a href="#grammar" id="ngr">Grammar</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals</a><a href="#notes" id="nn">Notes<b id="nb" hidden></b></a></nav>
+<nav aria-label="Sections"><a href="#plan" id="np">Today</a><a href="#french" id="nf">Practice</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals &amp; notes<b id="nb" hidden></b></a></nav>
 <button id="mode" aria-label="Switch between day and night">Night</button></div>
 <div class="in"><p id="note" role="status">Opening your saved progress…</p></div></header>
 <section class="rem" id="rem" aria-label="Reminders" aria-live="polite" hidden><div class="in"></div></section>
 
 <main>
+<style>#sub{max-width:1080px;margin:auto;padding:10px max(16px,4vw);display:flex;gap:8px;align-items:center}#sub[hidden]{display:none}#sub a{flex:1;max-width:220px;text-align:center;border-color:var(--line);background:var(--card)}#sub a[aria-current]{background:var(--pink);color:#54121f}#vn .gh,#vg .gh{min-height:0}.wkn{font:600 13px Mali,sans-serif;color:var(--soft);margin-left:8px;white-space:nowrap}header nav a{font-size:15px}@media(max-width:620px){header nav a{font-size:14px!important;padding:9px 5px!important}}</style>
+<nav id="sub" aria-label="Practice" hidden><a href="#french" id="sw">Words</a><a href="#grammar" id="sg">Grammar</a></nav>
 <div id="vf">
 <style>
 .hero{position:relative;background:radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 0 0/44px 44px,radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 22px 22px/44px 44px,var(--blue);border-block:1.6px solid var(--line);overflow:hidden}
@@ -179,26 +181,6 @@ form{display:grid;gap:12px}
 </div></section>
 </div>
 
-<div id="vg" hidden>
-<style>
-.gh{background:radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 0 0/44px 44px,radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 22px 22px/44px 44px,var(--blue);border-block:1.6px solid var(--line);position:relative;overflow:hidden;padding-block:clamp(26px,4vw,46px);min-height:calc(100vh - 190px)}
-.gh>.in{position:relative}.gh h2{margin-right:auto}
-#gl{display:grid;gap:16px;margin-top:20px}
-.g{background:var(--card);border:1.6px solid var(--line);border-radius:26px 21px 28px 20px;padding:18px clamp(16px,3vw,26px)}
-.g h3{font-size:26px;overflow-wrap:anywhere}.g .t{display:flex;gap:14px;justify-content:space-between;align-items:start}.g .n{font:400 26px/1.1 var(--hand);white-space:nowrap}
-.g>svg{width:100%;height:54px;display:block;margin:8px 0}.g p{font-size:14px;color:var(--soft);margin-right:auto}
-#gf{background:var(--card);border:1.6px solid var(--line);border-radius:24px;padding:22px;margin-top:18px}
-.f3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
-@media(max-width:620px){.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--btn);color:var(--on);border-radius:16px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;z-index:5;width:max-content;max-width:calc(100vw - 32px)}#toast button{color:inherit}
-</style>
-<section class="gh"><div class="sky" aria-hidden="true" id="sky2"></div><div class="in">
-<div class="row"><h2>Goals</h2><button class="go" id="add">New goal</button></div>
-<form id="gf" hidden><h3 id="gt" style="font-size:26px">New goal</h3><label>What do you want to do?<input id="gname" required maxlength="90" autocomplete="off" placeholder="Read 6 books"></label>
-<div class="f3"><label>Target<input id="gtar" type="number" min="1" max="100000" step="1" required value="10"></label><label>Counted in<input id="gunit" maxlength="20" placeholder="books" autocomplete="off"></label><label>Done so far<input id="gcur" type="number" min="0" max="100000" step="1" value="0"></label><label>By (optional)<input id="gby" type="date"></label></div>
-<div class="row"><button class="go">Save goal</button><button type="button" id="gx">Cancel</button></div></form>
-<div id="gl"></div></div></section>
-</div>
 <div id="vn" hidden>
 <style>
 .gh.nt{background:radial-gradient(circle,var(--ydot) 0 3px,transparent 3.500px) 0 0/20px 20px,var(--yellow)}
@@ -221,6 +203,26 @@ textarea{font:inherit;font-size:17px;line-height:32px;color:inherit;width:100%;m
 <div id="nl"></div>
 <div style="background:var(--card);border:1.6px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:22px;display:grid;gap:8px"><p style="font-size:14px">Reminders pop up here while the app is open, or the next time you open it. For an alert when it’s closed, tap a calendar link on the note.</p><button id="nask" hidden style="justify-self:start">Show alerts on this computer</button></div>
 </div></section>
+</div>
+<div id="vg" hidden>
+<style>
+.gh{background:radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 0 0/44px 44px,radial-gradient(circle,var(--dot) 0 7px,transparent 7.500px) 22px 22px/44px 44px,var(--blue);border-block:1.6px solid var(--line);position:relative;overflow:hidden;padding-block:clamp(26px,4vw,46px);min-height:calc(100vh - 190px)}
+.gh>.in{position:relative}.gh h2{margin-right:auto}
+#gl{display:grid;gap:16px;margin-top:20px}
+.g{background:var(--card);border:1.6px solid var(--line);border-radius:26px 21px 28px 20px;padding:18px clamp(16px,3vw,26px)}
+.g h3{font-size:26px;overflow-wrap:anywhere}.g .t{display:flex;gap:14px;justify-content:space-between;align-items:start}.g .n{font:400 26px/1.1 var(--hand);white-space:nowrap}
+.g>svg{width:100%;height:54px;display:block;margin:8px 0}.g p{font-size:14px;color:var(--soft);margin-right:auto}
+#gf{background:var(--card);border:1.6px solid var(--line);border-radius:24px;padding:22px;margin-top:18px}
+.f3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}
+@media(max-width:620px){.f3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--btn);color:var(--on);border-radius:16px;padding:6px 8px 6px 18px;display:flex;gap:10px;align-items:center;z-index:5;width:max-content;max-width:calc(100vw - 32px)}#toast button{color:inherit}
+</style>
+<section class="gh"><div class="sky" aria-hidden="true" id="sky2"></div><div class="in">
+<div class="row"><h2>Goals</h2><button class="go" id="add">New goal</button></div>
+<form id="gf" hidden><h3 id="gt" style="font-size:26px">New goal</h3><label>What do you want to do?<input id="gname" required maxlength="90" autocomplete="off" placeholder="Read 6 books"></label>
+<div class="f3"><label>Target<input id="gtar" type="number" min="1" max="100000" step="1" required value="10"></label><label>Counted in<input id="gunit" maxlength="20" placeholder="books" autocomplete="off"></label><label>Done so far<input id="gcur" type="number" min="0" max="100000" step="1" value="0"></label><label>By (optional)<input id="gby" type="date"></label></div>
+<div class="row"><button class="go">Save goal</button><button type="button" id="gx">Cancel</button></div></form>
+<div id="gl"></div></div></section>
 </div>
 </main>
 <footer class="in" style="padding-block:22px">
@@ -456,14 +458,17 @@ function goals(){const a=Object.entries(S.goals).sort((x,y)=>(cur(x[1])>=x[1].ta
   +(a.length?(pre?`<div class="row">${pre}</div>`:''):`<div class="g" style="text-align:center"><svg style="width:120px;height:84px;margin:auto" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><h3>What are you working towards?</h3><p style="margin:8px 0 14px">Start with a French goal that fills itself in, or make your own.</p><div class="row" style="justify-content:center">${pre}</div></div>`);
  if(foc)$(foc)?.focus({preventScroll:true})}
 /* grammar */
+/* the plan's lessons join the grammar notes by topic; w lists the weeks that teach each one */
+for(const[k,w,t]of[['before',[5,7,9]],['adjectives',[17,26]],['verbs',[1,4,8,11]],['sentences',[16]],['places',[10]],['time',[2,25],'Time and dates'],['past',[13,14,15,22,23,39],'The past'],['future',[3,28,29,31,32],'Future, if and would'],['pronouns',[19,20,21,45],'Pronouns: le, lui, y, en'],['linking',[27,37,40,41,44],'Joining ideas'],['subj',[33,34],'The subjunctive'],['opinion',[35,38,47],'Opinions, reports and letters'],['more',[43,46],'The passive, and verbs with à or de']]){let o=NOTES.find(o=>o.k===k);if(!o)NOTES.push(o={k,t,s:[]});o.w=w}
+const reached=n=>n<=Math.floor(pnow()/7)+1||Array.from({length:7}).some((_,j)=>S.plan[n+'-'+(j+1)]);
+const topic=o=>[...GQ.filter(c=>c.note===o),...PQ.filter(c=>o.w.includes(c.wk)&&reached(c.wk))];
 let gs=null,gset='all';const GQ=NOTES.flatMap(note=>note.s.flatMap((t,j)=>{t.id=note.k+'-'+j;return t.q.flatMap(g=>QUESTIONS[g].map((x,i)=>({u:'grammar',k:g+'_'+i,note,t,x,fr:gFull(x)})))}));
 const gb=c=>st(c)?.b||0;
-function gsum(){const n=GQ.filter(c=>gb(c)>0).length;$('gsum').textContent=`Everything from units 2-1 to 2-15 in ${NOTES.length} notes. You have ${n} of ${GQ.length} questions right so far.`;for(const o of NOTES){const l=GQ.filter(c=>c.note===o);$('gc-'+o.k).textContent=l.filter(c=>gb(c)>0).length+'/'+l.length}}
+function gsum(){const l=NOTES.map(topic),a=l.flat(),n=a.filter(c=>gb(c)>0).length;$('gsum').textContent=`You have ${n} of ${a.length} questions right so far. New lessons join in as you reach them in your plan.`;NOTES.forEach((o,i)=>$('gc-'+o.k).textContent=l[i].length?l[i].filter(c=>gb(c)>0).length+'/'+l[i].length:'From week '+o.w[0])}
 const tone=h=>h.replace(/<(?!\/?[bi]>)/g,'&lt;');
-$('gt2').innerHTML=NOTES.map(o=>`<details id="r-${o.k}"><summary><span>${esc(o.t)}</span><small id="gc-${o.k}"></small></summary><div class="lesson">${o.s.map(t=>`<section id="s-${t.id}"><h3>${esc(t.h)}</h3><ul>${t.n.map(x=>`<li>${tone(x)}</li>`).join('')}</ul><div class="scroll"><table class="${t.tb[0].length>3?'wide':''}"><thead><tr>${t.tb[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.tb.slice(1).map(w=>`<tr>${w.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><ul class="w">${t.ex.map(([a,b])=>`<li>${ear(a)}<div><b lang="fr">${esc(a)}</b><small>${esc(b)}</small></div></li>`).join('')}</ul><p class="watch"><b>Watch out:</b> ${esc(t.w)}</p></section>`).join('')}<button class="go" data-gp="${o.k}" style="justify-self:start">Practise this note</button></div></details>`).join('');
 const AQ=[...GQ,...PQ];
 /* w = one week's lesson, r = the weeks a revision covers, c = the Sunday check: this week plus older questions */
-function pool(k){const n=+k.slice(1);if(k==='all')return[GQ,10];if(!/^[wrc]\d+$/.test(k))return[GQ.filter(c=>c.note.k===k),10];const l=span(n),own=PQ.filter(c=>l.includes(c.wk));
+function pool(k){const n=+k.slice(1);if(k==='all')return[NOTES.flatMap(topic),10];if(!/^[wrc]\d+$/.test(k)){const o=NOTES.find(o=>o.k===k),l=topic(o);return[l.length?l:PQ.filter(c=>o.w.includes(c.wk)),10]}const l=span(n),own=PQ.filter(c=>l.includes(c.wk));
  if(k[0]==='w')return[own,6];if(k[0]==='r')return[own,12];const old=mix([...GQ,...PQ.filter(c=>c.wk<l[0])]).sort((a,b)=>(st(a)?.d||'9')<(st(b)?.d||'9')?-1:1);return[[...mix([...own]).slice(0,6),...old.slice(0,PLAN[n-1].q?6:12)],12]}
 function gstart(k,pl){if(gs&&!pl&&k===gset)pl=gs.plan;gset=k;const t=day(),[p,size]=pool(k),due=mix(p.filter(c=>st(c)&&st(c).d<=t)),fresh=mix(p.filter(c=>!st(c))),rest=mix(p.filter(c=>st(c)&&st(c).d>t));
  const q=mix([...due.slice(0,6),...fresh,...due.slice(6),...rest].slice(0,size));gs={plan:pl||'',q:q.map(c=>c.k),i:0,ph:0,n:q.length,first:0,seen:{},miss:[]};gstage()}
@@ -500,6 +505,7 @@ function phead(){const i=sel(),n=Math.floor(i/7)+1,d=i%7,w=PLAN[n-1],date=plus(p
  <ul class="todo"><li>${tick('a',o.a,DAYS[d][0])}<div><b>${DAYS[d][0]}</b><small>${esc(what(n,d))}</small></div><small>${DAYS[d][1]} min</small></li>
  <li>${tick('b',o.b,ex[0])}<div><b>${ex[0]}</b><small>${ex[1]}</small></div><small>15 min</small></li>
  <li><span class="tick" style="height:44px" ${c>=daily()?'':'aria-hidden="true"'}><svg style="fill:${c>=daily()?'var(--star)':'transparent'}" role="img" aria-label="Done"><use href="#star"/></svg></span><div><b>Cards</b><small>${date===day()?c+' of '+daily()+' today. Fills in by itself':daily()+' cards. Fills in by itself on the day'}</small></div>${date===day()?`<button data-pcards="1">Practise</button>`:'<small>10 min</small>'}</li></ul>
+ ${(k=>k&&(i===now||now<0)?`<p>${k===1?'1 note is':k+' notes are'} due. <a href="#goals" style="color:inherit">See your notes</a></p>`:'')(Object.values(S.notes).filter(x=>!x.done&&x.date&&x.date<=day()).length)}
  ${late?`<div class="watch"><p>${late===1?'One earlier day isn’t':late+' earlier days aren’t'} finished. That’s fine.</p><div class="row" style="margin-top:8px"><button data-pd="${pnext()}">Go to the first one</button><button data-pshift="1">Move the plan to today</button></div></div>`:''}
  ${i!==now&&now>=0&&now<LAST?`<button class="bare" style="justify-self:start" data-pd="${now}">Back to today</button>`:''}`;
  if(foc&&/^p[td]-/.test(foc))$(foc)?.focus({preventScroll:true});
@@ -507,6 +513,7 @@ function phead(){const i=sel(),n=Math.floor(i/7)+1,d=i%7,w=PLAN[n-1],date=plus(p
  const op=[...$('pyear').querySelectorAll('details')].map(e=>e.open);
  $('pyear').innerHTML=LEVELS.map(([t,a,b],x)=>{let k=0;for(let j=(a-1)*7;j<b*7;j++)k+=pok(j);return`<details ${(op.length?op[x]:n>=a&&n<=b)?'open':''}><summary><span>${t}</span><small>${k}/${(b-a+1)*7} days</small></summary><ul class="wk">${PLAN.slice(a-1,b).map(w=>{let k=0;for(let j=0;j<7;j++)k+=pok((w.i-1)*7+j);return`<li><button data-pw="${w.i}" ${w.i===n?'aria-current="true"':''}><b>${w.i}</b><span>${esc(w.t)}</span><small>${k===7?'Done':k?k+'/7':nice(plus(pstart(),(w.i-1)*7),{day:'numeric',month:'short'})}</small></button></li>`}).join('')}</ul></details>`}).join('')}
 const lessonHtml=t=>`<ul>${t.n.map(x=>`<li>${tone(x)}</li>`).join('')}</ul><div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="${t.tb[0].length>3?'wide':''}"><thead><tr>${t.tb[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.tb.slice(1).map(w=>`<tr>${w.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><ul class="w">${t.ex.map(([a,b])=>`<li>${ear(a)}<div><b lang="fr">${esc(a)}</b><small>${esc(b)}</small></div></li>`).join('')}</ul><p class="watch"><b>Watch out:</b> ${esc(t.w)}</p>`;
+$('gt2').innerHTML=NOTES.map(o=>`<details id="r-${o.k}"><summary><span>${esc(o.t)}</span><small id="gc-${o.k}"></small></summary><div class="lesson">${[...o.s,...o.w.map(n=>PLAN[n-1])].map(t=>`<section id="s-${t.id||'w'+t.i}"><h3>${esc(t.h||t.t)}${t.i?`<span class="wkn">Week ${t.i}</span>`:''}</h3>${lessonHtml(t)}</section>`).join('')}<button class="go" data-gp="${o.k}" style="justify-self:start">Practise this topic</button></div></details>`).join('');
 function pbody(){const i=sel(),n=Math.floor(i/7)+1,d=i%7,w=PLAN[n-1],B=$('pbody'),go=(t,a)=>`<button class="go" style="justify-self:start" ${a} ${ready?'':'disabled'}>${ready?t:'Opening…'}</button>`,h=t=>`<h3>${esc(t)}</h3>`,list=c=>`<ul class="w" style="padding:0">${c.map(c=>word(c)).join('')}</ul>`;
  if(d===0)B.innerHTML=w.q?`<div class="lesson">${h(w.t)}${lessonHtml(w)}</div>${go('Start 6 questions',`data-pq="w${n}"`)}`:`${h('What you covered')}<div class="row">${(w.exam?span(n).slice(-10):span(n)).map(k=>`<button data-pw="${k}">${esc(PLAN[k-1].t)}</button>`).join('')}</div><p>Read any rule you’re unsure of, then try the questions.</p>${go('Start 12 questions',`data-pq="r${n}"`)}`;
  else if(d===1)B.innerHTML=`${h(w.q?'This week’s words':'Words to keep')}<p>${w.q?'Listen and repeat each one, then practise.':'The ones you miss most come up first.'}</p>${go('Practise the words',`data-ps="w${n}"`)}${w.q?list(CARDS['w'+n]):''}`;
@@ -551,7 +558,10 @@ setInterval(()=>{if(ready){remind()}},20000);
 let today=day();setInterval(()=>{if(today!==day()){today=day();all(1)}},60000);
 function form(id){editing=id||null;const g=S.goals[id]||{name:'',target:10,unit:'',cur:0,by:''};$('gf').hidden=false;$('gt').textContent=id?'Edit goal':'New goal';$('gname').value=g.name;$('gtar').value=g.target;$('gunit').value=g.unit||'';$('gcur').value=g.cur||0;$('gby').value=g.by||'';for(const i of['gunit','gcur'])$(i).closest('label').hidden=!!g.kind;$('gtar').disabled=/section|plan/.test(g.kind);$('gname').focus();$('gf').scrollIntoView({block:'nearest'})}
 function toast(t,f){undo=f||null;$('toast').hidden=false;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)}
-function show(){view={'#goals':'goals','#dictionary':'dictionary','#notes':'notes','#grammar':'grammar','#plan':'plan'}[location.hash]||'french';for(const[k,n,v]of[['vf','nf','french'],['vp','np','plan'],['vgr','ngr','grammar'],['vd','nd','dictionary'],['vg','ng','goals'],['vn','nn','notes']]){$(k).hidden=view!==v;if(view===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}if(view==='dictionary')find()}
+function show(){view={'#goals':'goals','#dictionary':'dictionary','#notes':'goals','#grammar':'grammar','#french':'french'}[location.hash]||'plan';
+ for(const[k,...v]of[['vp','plan'],['vf','french'],['vgr','grammar'],['vd','dictionary'],['vg','goals'],['vn','goals']])$(k).hidden=!v.includes(view);$('sub').hidden=!/french|grammar/.test(view);
+ for(const[n,v]of[['np',/plan/],['nf',/french|grammar/],['nd',/dictionary/],['ng',/goals/],['sw',/french/],['sg',/grammar/]])if(v.test(view))$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current');
+ if(view==='dictionary')find();if(view==='plan')phead()}
 let ready0=false;function all(sync){phead();if(!sync||!ready0&&ready)pbody();ready0=ready;apple();units();goals();gsum();if(!gs||!sync)gstage();notes();remind();if(view==='dictionary'&&DICT)find();if(!ses||!sync)stage()}
 
 /* day and night */
@@ -587,7 +597,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(
  else if(d.delw){const w=S.mywords[d.delw];save('mywords',d.delw);units();toast('Word deleted.',()=>{save('mywords',d.delw,w);units()})}
  else if(d.gp){if(!ready)return toast('One moment, still opening your progress.');gstart(d.gp);$('gstage').scrollIntoView({block:'start'})}
  else if(d.go)ganswer(d.go);else if(b.id==='gnext'){gs.i++;gs.ph=0;gstage()}else if(d.gend){gs=null;gstage()}
- else if(d.rule&&/^w\d/.test(d.rule))pgo((d.rule.slice(1)-1)*7)
+ else if(d.rule&&/^w\d/.test(d.rule)&&gs?.plan)pgo((d.rule.slice(1)-1)*7)
  else if(d.rule){const e=$('s-'+d.rule);e.closest('details').open=true;e.scrollIntoView({block:'start'})}
  else if(b.id==='gall'){const l=[...$('gt2').querySelectorAll('details')],o=!l.every(e=>e.open);l.forEach(e=>e.open=o);b.textContent=o?'Close all':'Open all'}
  else if(d.gch){const a=$('gans');a.setRangeText(d.gch,a.selectionStart,a.selectionEnd,'end');a.dispatchEvent(new Event('input',{bubbles:true}));a.focus()}
