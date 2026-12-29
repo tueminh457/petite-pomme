@@ -65,7 +65,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-a
 .ap{text-align:center}.ap>svg{width:min(100%,330px);display:block;margin:auto}
 .ap b{font:400 30px/1.1 var(--hand);display:block}.ap p{font-size:15px}
 .ap .tag{display:inline-block;background:var(--card);border:1.6px solid var(--line);border-radius:18px 15px 20px 14px;padding:8px 18px;margin-top:4px}
-.b{opacity:0;transition:opacity .25s}.b.on{opacity:1}
+.core,.eaten .skin{display:none}.eaten .core{display:inline}.b{opacity:0;transition:opacity .25s}.b.on{opacity:1}
 #stage{background:var(--card);border:1.6px solid var(--line);border-radius:26px 22px 28px 20px;padding:clamp(18px,3vw,28px);min-height:380px;display:flex;flex-direction:column;gap:14px}
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;padding:0;margin:0}
 .modes button{text-align:left;padding:10px 14px;line-height:1.3}.modes button[aria-pressed=true]{background:var(--pink);color:#54121f}.modes small{display:block;font-weight:400;font-size:13px}
@@ -74,22 +74,23 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-a
 .bar{height:10px;border:1.4px solid var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .top{display:flex;justify-content:space-between;align-items:center;font-size:14px}
-@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr)}.ap>svg{width:210px}.playing .ap>svg{width:96px}.playing .ap .tag{display:none}#stage{min-height:340px}h1{font-size:30px}header .in{gap:8px;padding-block:10px}h1{flex:1 0 60%}header nav{order:3}}
+@media(max-width:620px){.hero .in{grid-template-columns:minmax(0,1fr)}.ap>svg{width:210px}.playing .ap>svg{width:96px}.playing .ap .tag{display:none}#sky svg:nth-child(4),#sky svg:nth-child(6){display:none}#stage{min-height:340px}h1{font-size:30px}header .in{gap:8px;padding-block:10px}h1{flex:1 0 60%}header nav{order:3}}
 </style>
 <section class="hero"><div class="sky" aria-hidden="true" id="sky"></div><div class="in">
 <div class="ap"><svg viewBox="0 0 240 240" role="img" aria-label="Apple showing today's progress" id="apple"><defs>
 <path id="body" d="M120 72C96 52 48 54 33 96 20 140 46 206 84 222 100 228 110 221 120 220 131 221 142 228 157 222 196 206 220 140 207 96 192 54 144 52 120 72Z"/>
 <clipPath id="cb"><use href="#body"/></clipPath>
 <mask id="mr"><rect width="240" height="240" fill="#fff"/><g id="mrb"></g></mask><mask id="mo"><rect width="240" height="240" fill="#fff"/><g id="mob"></g></mask><mask id="mf"><rect width="240" height="240" fill="#fff"/><g id="mfb"></g></mask></defs>
-<ellipse cx="120" cy="226" rx="78" ry="8" fill="var(--shade)" opacity=".5"/>
+<ellipse id="shad" cx="120" cy="226" rx="78" ry="8" fill="var(--shade)" opacity=".5"/>
 <g filter="url(#wob)">
-<path d="M88 72C104 100 108 122 106 146 104 176 94 200 84 219 100 228 112 220 120 220 130 220 142 228 156 219 146 200 136 176 134 146 132 122 137 100 152 72 138 60 130 66 120 72 110 66 102 60 88 72Z" fill="var(--flesh)" stroke="var(--line)" stroke-width="2"/>
-<path d="M88 72C92 80 95 84 98 88Q120 96 142 88 148 80 152 72C138 60 130 66 120 72 110 66 102 60 88 72ZM84 219Q90 208 94 203 120 212 146 203 150 210 156 219C142 228 130 220 120 220 112 220 100 228 84 219Z" fill="var(--red)"/>
-<path d="M115 138q-7 9 0 17 6-9 0-17ZM126 138q-6 9 1 17 6-9-1-17Z" fill="#54121f"/>
-<g mask="url(#mo)"><use href="#body" fill="var(--line)" stroke="var(--line)" stroke-width="2.400"/></g>
+<g class="core"><path d="M70 82C92 100 102 122 102 146 102 172 90 194 72 210 88 226 108 228 120 222 132 228 152 226 168 210 150 194 138 172 138 146 138 122 148 100 170 82 158 56 134 60 120 72 106 60 82 56 70 82Z" fill="var(--flesh)"/>
+<path d="M70 82C82 56 106 60 120 72 134 60 158 56 170 82 162 88 156 93 151 99Q143 91 136 100 128 91 120 100 111 91 104 100 97 91 89 99 83 92 70 82ZM72 210C80 203 85 198 89 193Q97 202 105 194 113 204 120 195 129 204 136 194 144 202 151 193 156 199 168 210 152 226 132 228 120 222 108 228 88 226 72 210Z" fill="var(--red)"/><path d="M151 193Q144 202 136 194 134 206 124 223C136 227 153 225 168 210 156 199 154 197 151 193Z" fill="#54121f" opacity=".28"/>
+<path d="M70 82C92 100 102 122 102 146 102 172 90 194 72 210 88 226 108 228 120 222 132 228 152 226 168 210 150 194 138 172 138 146 138 122 148 100 170 82 158 56 134 60 120 72 106 60 82 56 70 82Z" fill="none" stroke="var(--line)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M114 134q-9 13-1 23 8-10 1-23ZM127 138q-5 13 3 21 5-12-3-21Z" fill="#54121f"/></g>
+<g class="skin"><g mask="url(#mo)"><use href="#body" fill="var(--line)" stroke="var(--line)" stroke-width="2.400"/></g>
 <g mask="url(#mf)"><use href="#body" fill="var(--flesh)" stroke="var(--line)" stroke-width="2.400"/></g>
 <g mask="url(#mr)"><use href="#body" fill="var(--red)"/><g clip-path="url(#cb)"><path d="M210 80C214 150 180 214 110 214L120 240 240 240 240 80Z" fill="#54121f" opacity=".28"/><path d="M52 104Q58 80 80 76" fill="none" stroke="var(--flesh)" stroke-width="7" stroke-linecap="round"/>
-<g fill="var(--flesh)" stroke="none"><use href="#spark" x="66" y="112" width="30" height="30"/><use href="#spark" x="146" y="92" width="24" height="24"/><use href="#spark" x="112" y="156" width="34" height="34"/><use href="#spark" x="72" y="176" width="20" height="20"/><use href="#spark" x="168" y="150" width="20" height="20"/></g></g><use href="#body" fill="none" stroke="var(--line)" stroke-width="2.400"/></g>
+<g fill="var(--flesh)" stroke="none"><use href="#spark" x="66" y="112" width="30" height="30"/><use href="#spark" x="146" y="92" width="24" height="24"/><use href="#spark" x="112" y="156" width="34" height="34"/><use href="#spark" x="72" y="176" width="20" height="20"/><use href="#spark" x="168" y="150" width="20" height="20"/></g></g><use href="#body" fill="none" stroke="var(--line)" stroke-width="2.400"/></g></g>
 <path d="M119 76Q116 50 126 30" fill="none" stroke="var(--line)" stroke-width="11" stroke-linecap="round"/><path d="M119 76Q116 50 126 30" fill="none" stroke="var(--stem)" stroke-width="7" stroke-linecap="round"/></g>
 <use href="#bow" x="82" y="38" width="74" height="52" fill="var(--pink)"/></svg>
 <div class="tag"><b id="cnt">0 of 20 cards</b><p id="cap">Every 4 cards takes a bite.</p></div></div>
@@ -266,6 +267,7 @@ const T={
 '2-30':['Talk about exams',"l'examen*m=exam;la note=grade;l'erreur*f=mistake;facile=easy;difficile=difficult;réussir=to succeed;étudier=to study;prêt=ready (masculine);L'examen est difficile.=The exam is difficult."]};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const plain=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/œ/g,'oe').replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim(),bare=s=>plain(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const loose=s=>bare(s).replace(/[-\u2010-\u2015]/g,' ').replace(/\s*'\s*/g,"'").replace(/\s+/g,' ').trim();
 const mk=(u,s,en,k)=>{const [fr,x]=s.split('*');const m=fr.match(/^(le |la |l')(\S.*)$/i);const g=/[.?!]$/.test(fr)?'':x||(/^le /.test(fr)?'m':/^la /.test(fr)?'f':'');return{u,k:k||bare(fr).replace(/[^a-z0-9]+/g,'_'),fr,en,g,noun:g&&m?m[2]:''}};
 const IDS=Object.keys(T),CARDS={};
 for(const u of IDS)CARDS[u]=T[u][1].split(';').map(p=>{const i=p.indexOf('=');return mk(u,p.slice(0,i),p.slice(i+1))});
@@ -377,13 +379,13 @@ const hear=()=>{if(ses?.mode==='listen'&&!ses.ph&&ses.q[ses.i])speak(ses.q[ses.i
 function judge(ok,msg){const c=ses.q[ses.i],id=c.u+c.k;ses.ok=ok;ses.msg=msg||'';if(!ses.seen[id]){ses.seen[id]=1;if(ok)ses.first++}
  if(!ok){if(!ses.miss.includes(c.fr))ses.miss.push(c.fr);ses.q.splice(Math.min(ses.i+4,ses.q.length),0,c)}mark(c,ok);apple()}
 const next=()=>{ses.i++;ses.ph=0;if(!ses.q[ses.i])units();stage();hear()};
-function check(v){const c=ses.q[ses.i],a=plain(v),b=plain(c.fr);if(!a){judge(false,SKIP);ses.ph=1;return stage()}let ok=a===b,msg=ok?'Exactly right.':'';if(!ok&&bare(a)===bare(b)){ok=true;msg='Right, but check the accents.'}else if(!ok&&c.noun&&bare(a)===bare(c.noun))msg='Right word. Learn it with its article too.';else if(!ok)msg='You wrote “'+v.trim()+'”.';judge(ok,msg);ses.ph=1;stage()}
+function check(v){const c=ses.q[ses.i],a=plain(v),b=plain(c.fr);if(!a){judge(false,SKIP);ses.ph=1;return stage()}let ok=a===b,msg=ok?'Exactly right.':'';if(!ok&&loose(v)===loose(c.fr)){ok=true;msg='Right! Just note the spelling above.'}else if(!ok&&c.noun&&loose(v)===loose(c.noun))msg='Right word. Learn it with its article too.';else if(!ok)msg='You wrote “'+v.trim()+'”.';judge(ok,msg);ses.ph=1;stage()}
 
 /* drawing */
-const BITES=[[[206,128,42]],[[34,140,42]],[[190,196,42],[196,74,34]],[[50,200,42],[44,78,34]],[[176,136,42],[64,138,42],[160,100,22],[80,100,22],[160,186,26],[80,186,26]]];
+const BITES=[[[206,128,42]],[[34,140,42]],[[190,196,42],[196,74,34]],[[50,200,42],[44,78,34]],[]];
 const ring=x=>BITES.map((b,i)=>`<g class="b" data-b="${i}">${b.map(([a,c,r])=>`<circle cx="${a}" cy="${c}" r="${r+x}"/><circle cx="${a+(a>120?-r*.6:r*.6)}" cy="${c-r*.55}" r="${r*.55+x}"/>`).join('')}</g>`).join('');
-$('mrb').innerHTML=ring(6);$('mfb').innerHTML=ring(0);$('mob').innerHTML=ring(-2.4);
-function apple(){const n=S.days[day()]?.n||0,d=daily(),k=Math.min(5,Math.floor(n/d*5));document.querySelectorAll('.b').forEach(e=>e.classList.toggle('on',+e.dataset.b<k));$('cnt').textContent=n+' of '+d+' cards';$('cap').textContent=n>=d?'Eaten to the core. À demain !':`Every ${d/5} cards takes a bite.`}
+$('mrb').innerHTML=ring(13);$('mfb').innerHTML=ring(0);$('mob').innerHTML=ring(-2.4);
+function apple(){const n=S.days[day()]?.n||0,d=daily(),k=Math.min(5,Math.floor(n/d*5));document.querySelectorAll('.b').forEach(e=>e.classList.toggle('on',+e.dataset.b<k));$('apple').classList.toggle('eaten',k===5);$('shad').setAttribute('rx',k===5?58:78);$('cnt').textContent=n+' of '+d+' cards';$('cap').textContent=n>=d?'Eaten to the core. À demain !':`Every ${d/5} cards takes a bite.`}
 const sky=(e,a)=>e.innerHTML=a.map(([s,x,y,w,f,r])=>`<svg style="left:${x}%;top:${y}%;width:${w}px;height:${w}px;transform:rotate(${r}deg)" fill="var(--${f})"><use href="#${s}"/></svg>`).join('');
 sky($('sky'),[['star',3,8,34,'star',-12],['spark',14,80,26,'pink',0],['shell',2,58,44,'pink',-18],['star',38,6,24,'pink',14],['star',43,82,32,'star',8],['spark',47,30,20,'star',0],['star',95,5,30,'star',20],['spark',94,88,24,'pink',0]]);
 sky($('sky3'),[['star',66,3,34,'star',-10],['bow',88,2,64,'pink',8],['spark',56,5,22,'pink',0],['shell',1,60,40,'pink',-14],['star',95,55,30,'star',12]]);
@@ -443,7 +445,7 @@ function gstage(){const E=$('gstage');
  E.innerHTML=`<div class="top"><span>${gs.i+1} of ${gs.q.length}</span><button class="bare" data-gend="1">Stop</button></div><div class="bar"><i style="width:${gs.i/gs.q.length*100}%"></i></div><div class="q" aria-live="polite">${ph?`<p><b>${gs.ok?'Right':gs.msg===SKIP?'Here it is':'Not this time'}</b>${gs.msg?'. '+esc(gs.msg):''}</p>`:''}<div class="big" lang="fr">${sen}</div><p>${esc(en)}</p>${!ph&&hint?`<p>Use: <b>${esc(hint)}</b></p>`:''}${ph?ear(c.fr)+`<p class="why">${esc(why)}</p>`:''}</div>`+
  (ph?`<div class="two"><button data-rule="${c.t.id}">Read the rule</button><button class="go" id="gnext">Next</button></div>`:o?`<div class="opts" lang="fr">${o.split('/').map(x=>`<button data-go="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div>`:`<form id="gaf"><label>Fill the blank<input id="gans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row">${[...'éèêàçùî'].map(x=>`<button type="button" data-gch="${x}" style="padding:4px 0;width:40px">${x}</button>`).join('')}</div><button class="go" data-chk>I don’t remember</button></form>`);
  (E.querySelector('#gans')||E.querySelector('#gnext'))?.focus({preventScroll:true})}
-function ganswer(v,typed){const c=gcur(),a=plain(c.x[2]),b=plain(v),skip=typed&&!b;let ok=a===b;gs.msg=skip?SKIP:'';if(!ok&&typed&&bare(a)===bare(b)){if(b.length>2){ok=true;gs.msg='Check the accents'}}if(!ok&&typed&&!skip)gs.msg='You wrote “'+v.trim()+'”';
+function ganswer(v,typed){const c=gcur(),a=plain(c.x[2]),b=plain(v),skip=typed&&!b;let ok=a===b;gs.msg=skip?SKIP:'';if(!ok&&typed&&!skip&&loose(c.x[2])===loose(v)){ok=true;gs.msg='Just note the accents below'}if(!ok&&typed&&!skip)gs.msg='You wrote “'+v.trim()+'”';
  gs.ok=ok;gs.ph=1;if(!gs.seen[c.k]){gs.seen[c.k]=1;if(ok)gs.first++}if(!ok){if(!gs.miss.includes(c.t.id))gs.miss.push(c.t.id);gs.q.splice(Math.min(gs.i+4,gs.q.length),0,c.k)}mark(c,ok);apple();gsum();gstage()}
 /* notes and reminders */
 let nedit=null,rems='';const told={};
