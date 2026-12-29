@@ -351,6 +351,9 @@ async function speak(t){const me=++turn;try{if(navigator.audioSession)navigator.
   const b=await ctx.decodeAudioData(bit);if(me!==turn)return;if(ctx.state!=='running')return toast('Sound is ready. Tap the speaker again.');src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start()}
  catch(e){const c=CL[t];if(c)delete BUF[c[0]];if(me===turn)device(t)}}
 function device(t){const s=window.speechSynthesis,vs=s?.getVoices()||[],v=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang));if(!s||vs.length&&!v)return toast('No recording for this one, and this device has no French voice.');const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;if(v)u.voice=v;s.speak(u)}
+const SKIP='You’ll see it again in a moment.';
+/* an empty answer counts as not remembered yet */
+document.addEventListener('input',e=>{if(e.target.id==='ans'||e.target.id==='gans')e.target.form.querySelector('[data-chk]').textContent=e.target.value.trim()?'Check':'I don’t remember'});
 const ear=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Hear ${esc(t)}"><svg><use href="#ear"/></svg></button>`;
 
 /* practice */
@@ -365,8 +368,8 @@ function stage(){document.body.classList.toggle('playing',!!ses);const E=$('stag
  const res=ph?`<div class="ans"><b lang="fr">${esc(c.fr)}</b> means ${esc(c.en)}</div>${ses.msg?`<p>${esc(ses.msg)}</p>`:''}`:'';
  if(m==='flash'){mid=`<div class="big" lang="fr">${esc(c.fr)}</div>${ear(c.fr)}${ph?`<div class="ans">${esc(c.en)}</div>`:''}`;foot=ph?`<div class="two"><button data-ans="0">Not yet</button><button class="go" data-ans="1">Got it</button></div>`:`<button class="go" id="flip">Show the meaning</button>`}
  else if(m==='gender'){mid=`<div class="big" lang="fr">${ph?esc(c.fr):'… '+esc(c.noun)}</div>${ph?`<p class="ans">${ok?'Right':'Not this time'}: ${c.g==='m'?'masculine':'feminine'}, “${esc(c.en)}”</p>${ear(c.fr)}`:`<p>${esc(c.en)}</p>`}`;foot=ph?'<button class="go" id="next">Next</button>':'<div class="two"><button data-g="m" lang="fr">le (masculine)</button><button data-g="f" lang="fr">la (feminine)</button></div>'}
- else{mid=m==='type'?`<div class="big">${esc(c.en)}</div>${ph?ear(c.fr):''}${res}`:`<div class="big">${ph?(ok?'Right':'Not quite'):'What do you hear?'}</div>${ear(c.fr).replace('Hear '+esc(c.fr),'Play again')}${res}`;
-  foot=ph?'<button class="go" id="next">Next</button>':`<form id="af"><label>In French<input id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row" lang="fr">${[...'éèêàçùîœ'].map(x=>`<button type="button" data-ch="${x}" style="padding:4px 0;width:44px">${x}</button>`).join('')}</div><button class="go">Check</button></form>`}
+ else{mid=m==='type'?`<div class="big">${esc(c.en)}</div>${ph?ear(c.fr):''}${res}`:`<div class="big">${ph?(ok?'Right':ses.msg===SKIP?'Here it is':'Not quite'):'What do you hear?'}</div>${ear(c.fr).replace('Hear '+esc(c.fr),'Play again')}${res}`;
+  foot=ph?'<button class="go" id="next">Next</button>':`<form id="af"><label>In French<input id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row" lang="fr">${[...'éèêàçùîœ'].map(x=>`<button type="button" data-ch="${x}" style="padding:4px 0;width:44px">${x}</button>`).join('')}</div><button class="go" data-chk>I don’t remember</button></form>`}
  E.innerHTML=`<div class="top"><span>${Math.min(i+1,q.length)} of ${q.length}</span><button class="bare" id="home">Stop</button></div><div class="bar"><i style="width:${i/q.length*100}%"></i></div><div class="q" aria-live="polite">${mid}</div>${foot}`;
  (E.querySelector('#ans')||E.querySelector('.go')||E.querySelector('[data-g]'))?.focus({preventScroll:true})}
 function start(){const q=deal();if(!q.length)return toast(scope==='mine'?'Save a word below first.':'No nouns here. Pick another set.');ses={mode,q,i:0,ph:0,n:q.length,first:0,miss:[],seen:{}};stage();hear()}
@@ -374,7 +377,7 @@ const hear=()=>{if(ses?.mode==='listen'&&!ses.ph&&ses.q[ses.i])speak(ses.q[ses.i
 function judge(ok,msg){const c=ses.q[ses.i],id=c.u+c.k;ses.ok=ok;ses.msg=msg||'';if(!ses.seen[id]){ses.seen[id]=1;if(ok)ses.first++}
  if(!ok){if(!ses.miss.includes(c.fr))ses.miss.push(c.fr);ses.q.splice(Math.min(ses.i+4,ses.q.length),0,c)}mark(c,ok);apple()}
 const next=()=>{ses.i++;ses.ph=0;if(!ses.q[ses.i])units();stage();hear()};
-function check(v){const c=ses.q[ses.i],a=plain(v),b=plain(c.fr);if(!a)return;let ok=a===b,msg=ok?'Exactly right.':'';if(!ok&&bare(a)===bare(b)){ok=true;msg='Right, but check the accents.'}else if(!ok&&c.noun&&bare(a)===bare(c.noun))msg='Right word. Learn it with its article too.';else if(!ok)msg='You wrote “'+v.trim()+'”.';judge(ok,msg);ses.ph=1;stage()}
+function check(v){const c=ses.q[ses.i],a=plain(v),b=plain(c.fr);if(!a){judge(false,SKIP);ses.ph=1;return stage()}let ok=a===b,msg=ok?'Exactly right.':'';if(!ok&&bare(a)===bare(b)){ok=true;msg='Right, but check the accents.'}else if(!ok&&c.noun&&bare(a)===bare(c.noun))msg='Right word. Learn it with its article too.';else if(!ok)msg='You wrote “'+v.trim()+'”.';judge(ok,msg);ses.ph=1;stage()}
 
 /* drawing */
 const BITES=[[[206,128,42]],[[34,140,42]],[[190,196,42],[196,74,34]],[[50,200,42],[44,78,34]],[[176,136,42],[64,138,42],[160,100,22],[80,100,22],[160,186,26],[80,186,26]]];
@@ -437,10 +440,10 @@ function gstage(){const E=$('gstage');
  if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${gs.miss.length?'Bien joué !':'Parfait !'}</div><p>${gs.first} of ${gs.n} right the first time.</p>${gs.miss.length?`<p>Rules to read again:</p><div class="row" style="justify-content:center">${gs.miss.map(k=>`<button data-rule="${k}">${esc(GQ.find(c=>c.t.id===k).t.h)}</button>`).join('')}</div>`:''}</div><div class="two"><button data-gend="1">Done</button><button class="go" data-gp="${gset}">Practise again</button></div>`;return}
  const[p,o,a,en,why]=c.x,ph=gs.ph,hint=(p.match(/\(([^)]*)\)/)||[])[1],[l,z]=p.replace(/\s*\([^)]*\)/,'').split('___');
  const sen=ph?esc(l)+`<b style="color:var(--red)">${esc(a.trim())}</b>`+esc(/'$/.test(a)?z.trimStart():/ $/.test(a)?' '+z:z):esc(l)+'<span class="gap" role="img" aria-label="blank">&nbsp;</span>'+esc(z);
- E.innerHTML=`<div class="top"><span>${gs.i+1} of ${gs.q.length}</span><button class="bare" data-gend="1">Stop</button></div><div class="bar"><i style="width:${gs.i/gs.q.length*100}%"></i></div><div class="q" aria-live="polite">${ph?`<p><b>${gs.ok?'Right':'Not this time'}</b>${gs.msg?'. '+esc(gs.msg):''}</p>`:''}<div class="big" lang="fr">${sen}</div><p>${esc(en)}</p>${!ph&&hint?`<p>Use: <b>${esc(hint)}</b></p>`:''}${ph?ear(c.fr)+`<p class="why">${esc(why)}</p>`:''}</div>`+
- (ph?`<div class="two"><button data-rule="${c.t.id}">Read the rule</button><button class="go" id="gnext">Next</button></div>`:o?`<div class="opts" lang="fr">${o.split('/').map(x=>`<button data-go="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div>`:`<form id="gaf"><label>Fill the blank<input id="gans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row">${[...'éèêàçùî'].map(x=>`<button type="button" data-gch="${x}" style="padding:4px 0;width:40px">${x}</button>`).join('')}</div><button class="go">Check</button></form>`);
+ E.innerHTML=`<div class="top"><span>${gs.i+1} of ${gs.q.length}</span><button class="bare" data-gend="1">Stop</button></div><div class="bar"><i style="width:${gs.i/gs.q.length*100}%"></i></div><div class="q" aria-live="polite">${ph?`<p><b>${gs.ok?'Right':gs.msg===SKIP?'Here it is':'Not this time'}</b>${gs.msg?'. '+esc(gs.msg):''}</p>`:''}<div class="big" lang="fr">${sen}</div><p>${esc(en)}</p>${!ph&&hint?`<p>Use: <b>${esc(hint)}</b></p>`:''}${ph?ear(c.fr)+`<p class="why">${esc(why)}</p>`:''}</div>`+
+ (ph?`<div class="two"><button data-rule="${c.t.id}">Read the rule</button><button class="go" id="gnext">Next</button></div>`:o?`<div class="opts" lang="fr">${o.split('/').map(x=>`<button data-go="${esc(x)}">${esc(x.trim())}</button>`).join('')}</div>`:`<form id="gaf"><label>Fill the blank<input id="gans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row">${[...'éèêàçùî'].map(x=>`<button type="button" data-gch="${x}" style="padding:4px 0;width:40px">${x}</button>`).join('')}</div><button class="go" data-chk>I don’t remember</button></form>`);
  (E.querySelector('#gans')||E.querySelector('#gnext'))?.focus({preventScroll:true})}
-function ganswer(v,typed){const c=gcur(),a=plain(c.x[2]),b=plain(v);if(!b)return;let ok=a===b;gs.msg='';if(!ok&&typed&&bare(a)===bare(b)){if(b.length>2){ok=true;gs.msg='Check the accents'}}if(!ok&&typed)gs.msg='You wrote “'+v.trim()+'”';
+function ganswer(v,typed){const c=gcur(),a=plain(c.x[2]),b=plain(v),skip=typed&&!b;let ok=a===b;gs.msg=skip?SKIP:'';if(!ok&&typed&&bare(a)===bare(b)){if(b.length>2){ok=true;gs.msg='Check the accents'}}if(!ok&&typed&&!skip)gs.msg='You wrote “'+v.trim()+'”';
  gs.ok=ok;gs.ph=1;if(!gs.seen[c.k]){gs.seen[c.k]=1;if(ok)gs.first++}if(!ok){if(!gs.miss.includes(c.t.id))gs.miss.push(c.t.id);gs.q.splice(Math.min(gs.i+4,gs.q.length),0,c.k)}mark(c,ok);apple();gsum();gstage()}
 /* notes and reminders */
 let nedit=null,rems='';const told={};
@@ -490,7 +493,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(
  else if(b.id==='start')start();else if(b.id==='home'){ses=null;units();stage()}
  else if(b.id==='flip'){ses.ph=1;stage()}else if(d.ans){judge(d.ans==='1');next()}
  else if(d.g){judge(d.g===ses.q[ses.i].g);ses.ph=1;stage()}else if(b.id==='next')next();
- else if(d.ch){const a=$('ans');a.setRangeText(d.ch,a.selectionStart,a.selectionEnd,'end');a.focus()}
+ else if(d.ch){const a=$('ans');a.setRangeText(d.ch,a.selectionStart,a.selectionEnd,'end');a.dispatchEvent(new Event('input',{bubbles:true}));a.focus()}
  else if(!ready&&(d.prac||d.cur||d.delw))toast('One moment, still opening your progress.');
  else if(d.prac){scope=d.prac;if(IDS.indexOf(scope)>at()){setMain({unit:scope});units();goals()}start();document.querySelector('.hero').scrollIntoView()}
  else if(d.cur){setMain({unit:d.cur});ses||stage();units();goals()}
@@ -499,7 +502,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(
  else if(d.go)ganswer(d.go);else if(b.id==='gnext'){gs.i++;gs.ph=0;gstage()}else if(d.gend){gs=null;gstage()}
  else if(d.rule){const e=$('s-'+d.rule);e.closest('details').open=true;e.scrollIntoView({block:'start'})}
  else if(b.id==='gall'){const l=[...$('gt2').querySelectorAll('details')],o=!l.every(e=>e.open);l.forEach(e=>e.open=o);b.textContent=o?'Close all':'Open all'}
- else if(d.gch){const a=$('gans');a.setRangeText(d.gch,a.selectionStart,a.selectionEnd,'end');a.focus()}
+ else if(d.gch){const a=$('gans');a.setRangeText(d.gch,a.selectionStart,a.selectionEnd,'end');a.dispatchEvent(new Event('input',{bubbles:true}));a.focus()}
  else if(d.nd){$('nd1').value=d.nd==='x'?'':day(+d.nd);if(d.nd==='x')$('nh').value='';remOpts()}
  else if(d.tick)nset(d.tick,{done:S.notes[d.tick].done?0:Date.now(),snz:0})
  else if(d.snz)nset(d.snz,{snz:Date.now()+36e5});else if(d.ok)nset(d.ok,{seen:Date.now(),snz:0})
