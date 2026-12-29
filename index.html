@@ -45,13 +45,13 @@ h1{font-size:34px;margin-right:auto}
 nav{display:flex;gap:6px}nav a{color:inherit;text-decoration:none;font-weight:600;padding:9px 14px;border:1.6px solid transparent;border-radius:16px 13px 17px 12px}nav a[aria-current]{border-color:var(--line);background:var(--yellow)}
 #note{font-size:14px;padding-bottom:10px;color:var(--soft)}
 #nb{display:inline-block;min-width:21px;margin-left:5px;padding:0 5px;border-radius:11px;background:var(--btn);color:var(--on);font-size:13px;line-height:21px;text-align:center}
-@media(max-width:620px){header nav{width:100%;justify-content:space-between;gap:0;flex-wrap:wrap}header nav a{padding:9px 5px;font-size:14px;position:relative}#nb{position:absolute;top:-7px;right:-5px}}
+@media(max-width:620px){header nav{width:100%;justify-content:space-between;gap:0;flex-wrap:wrap}header nav a{padding:9px 4px;font-size:13px;position:relative}#nb{position:absolute;top:-7px;right:-5px}}
 .rem{background:var(--pink);color:#54121f;border-block:1.6px solid var(--line)}.rem .in>div{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding-block:10px}.rem p{flex:1 1 220px;overflow-wrap:anywhere}.rem button{color:var(--ink)}.rem button.go{background:#a8162c;border-color:#a8162c;color:#fff8e2}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
 </style>
 <div class="ging"></div>
 <header><div class="in"><h1>Petite pomme</h1>
-<nav aria-label="Sections"><a href="#french" id="nf">French</a><a href="#grammar" id="ngr">Grammar</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals</a><a href="#notes" id="nn">Notes<b id="nb" hidden></b></a></nav>
+<nav aria-label="Sections"><a href="#french" id="nf">French</a><a href="#plan" id="np">Plan</a><a href="#grammar" id="ngr">Grammar</a><a href="#dictionary" id="nd">Dictionary</a><a href="#goals" id="ng">Goals</a><a href="#notes" id="nn">Notes<b id="nb" hidden></b></a></nav>
 <button id="mode" aria-label="Switch between day and night">Night</button></div>
 <div class="in"><p id="note" role="status">Opening your saved progress…</p></div></header>
 <section class="rem" id="rem" aria-label="Reminders" aria-live="polite" hidden><div class="in"></div></section>
@@ -121,9 +121,26 @@ form{display:grid;gap:12px}
 <div id="mylist"></div></div></section>
 </div>
 
+<div id="vp" hidden>
+<style>
+.pin{max-width:760px!important;position:relative;padding-block:clamp(22px,4vw,44px)}.hero .pin{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.pcard{background:var(--card);border:1.6px solid var(--line);border-radius:26px 22px 28px 20px;padding:clamp(16px,3vw,28px);display:grid;gap:12px;scroll-margin-top:12px}
+.pcard h2{font-size:32px}.pcard h3{font-size:25px}.pcard .lesson{padding:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.days button{padding:6px 0;border-color:transparent;background:none;display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.2}.days button[aria-pressed=true]{border-color:var(--line);background:var(--pink);color:#54121f}.days svg{width:28px;height:28px;fill:transparent}.days .ok svg{fill:var(--star)}.days .td{text-decoration:underline;text-underline-offset:3px}
+.todo{list-style:none;margin:0;padding:0;display:grid}.todo li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}.todo small{display:block;font-size:14px;color:var(--soft)}
+.pcard .txt{font-size:18px;line-height:1.75}.rq{display:grid;gap:8px;border-top:1.6px dashed var(--line);padding-top:12px}.rq .opts button{font-size:16px}.rq .yes{background:var(--star);color:#54121f;opacity:1}.rq .no1{text-decoration:line-through}
+#pstage{min-height:300px;display:flex;flex-direction:column;gap:14px}#pstage:empty{display:none}
+#pyear details summary{grid-template-columns:minmax(0,1fr) auto;min-height:60px}#pyear summary span{font:400 25px/1.15 var(--hand)}#pyear details{margin-bottom:12px}
+.wk{list-style:none;margin:0;padding:0 14px 12px}.wk button{width:100%;border:0;border-top:1px dashed var(--line);border-radius:0;background:none;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;text-align:left;padding:9px 0;font-weight:400}.wk b{font:400 21px/1.2 var(--hand)}.wk small{font-size:13px;white-space:nowrap}.wk [aria-current]{font-weight:700}
+</style>
+<section class="hero"><div class="sky" aria-hidden="true" id="sky6"></div><div class="in pin"><div class="pcard" id="phead"></div><div class="pcard" id="pstage" hidden></div><div class="pcard" id="pbody"></div></div></section>
+<section class="units"><div class="in pin" style="padding-block:0"><h2 style="margin-bottom:14px">Your year</h2><div id="pyear"></div>
+<div class="g" style="display:grid;gap:10px"><label>Day 1 of the plan<input id="pstart" type="date"></label><p id="pend"></p></div></div></section>
+</div>
+
 <div id="vgr" hidden>
 <style>
-#gstage{background:var(--card);border:1.6px solid var(--line);border-radius:26px 22px 28px 20px;padding:clamp(18px,3vw,28px);min-height:360px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+#gstage{scroll-margin-top:12px;background:var(--card);border:1.6px solid var(--line);border-radius:26px 22px 28px 20px;padding:clamp(18px,3vw,28px);min-height:360px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
 .gin{max-width:720px!important;position:relative;padding-block:clamp(22px,4vw,44px)}
 .gin h2{margin-bottom:6px}.gin>p{margin-bottom:16px}
 .gap{display:inline-block;min-width:64px;border-bottom:3px solid var(--red);text-align:center}
@@ -221,7 +238,7 @@ textarea{font:inherit;font-size:17px;line-height:32px;color:inherit;width:100%;m
 <div class="ging"></div>
 <div id="toast" role="status" hidden><span></span><button class="bare">Undo</button></div>
 
-<script src="grammar.js"></script>
+<script src="grammar.js"></script><script src="plan.js"></script>
 <script>
 {
 const T={
@@ -272,8 +289,15 @@ const mk=(u,s,en,k)=>{const [fr,x]=s.split('*');const m=fr.match(/^(le |la |l')(
 const IDS=Object.keys(T),CARDS={};
 for(const u of IDS)CARDS[u]=T[u][1].split(';').map(p=>{const i=p.indexOf('=');return mk(u,p.slice(0,i),p.slice(i+1))});
 const day=(n=0)=>{const d=new Date;d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* plan decks: w = the week's words, d = its sentences for dictation. A revision or exam week draws on the weeks it covers */
+const PQ=[];PLAN.forEach((w,i)=>{const n=i+1;w.i=n;if(!w.q)return;const t={id:'w'+n,h:w.t};
+ CARDS['w'+n]=w.v.split(';').map(p=>{const j=p.indexOf('=');return mk('w'+n,p.slice(0,j),p.slice(j+1))});
+ CARDS['d'+n]=[...w.ex,...w.q.map(x=>[gFull(x),x[3]])].map(([a,b])=>mk('d'+n,a,b));
+ w.q.forEach((x,j)=>PQ.push({u:'pw'+n,k:'w'+n+'_'+j,wk:n,note:{k:'w'+n},t,x,fr:gFull(x)}))});
+const span=n=>{const w=PLAN[n-1],l=[];if(w.q)return[n];for(let i=n-1;i>0;i--){if(PLAN[i-1].q)l.unshift(i);else if(w.rev)break}return l};
+const deck=s=>/^[wd]\d/.test(s)?span(+s.slice(1)).flatMap(i=>CARDS[s[0]+i]):CARDS[s]||[];
 const GAP=[0,1,3,7,16,35],MODES={flash:['Flashcards','See French, recall English'],gender:['Le or la','Pick the article'],type:['Type it','English to French'],listen:['Listen','Hear it, then write it']};
-const S={settings:{},prog:{},days:{},mywords:{},goals:{},notes:{}};
+const S={settings:{},prog:{},days:{},mywords:{},goals:{},notes:{},plan:{}};
 let ready=false,store=null,mode='flash',scope='all',ses=null,view='french',editing=null,open={},undo=null,toastT;
 
 /* saving: one document per unit, day, word and goal; one write at a time per document */
@@ -327,9 +351,10 @@ const at=()=>{const u=S.settings.main?.unit||'2-14';return u==='done'?IDS.length
 const setMain=o=>save('settings','main',{unit:'2-14',daily:20,...S.settings.main,...o});
 const mine=()=>Object.entries(S.mywords).sort((a,b)=>b[1].t-a[1].t).map(([k,w])=>mk('mine',w.fr+(w.g?'*'+w.g:''),w.en,k));
 const st=c=>S.prog[c.u]?.cards?.[c.k],known=c=>(st(c)?.b||0)>1;
-const learned=()=>[...IDS.flatMap(u=>CARDS[u]),...mine()].filter(known).length;
+const met=()=>PLAN.filter(w=>w.q&&S.plan[w.i+'-2']?.a).flatMap(w=>CARDS['w'+w.i]);
+const learned=()=>new Set([...IDS.flatMap(u=>CARDS[u]),...mine(),...PLAN.filter(w=>w.q&&S.prog['w'+w.i]).flatMap(w=>CARDS['w'+w.i])].filter(known).map(c=>c.fr+'='+c.en)).size;
 const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function deal(){const us=IDS.slice(0,at()+1).reverse();let p=scope==='all'?[...mine(),...us.flatMap(u=>CARDS[u])]:scope==='mine'?mine():CARDS[scope]||[];
+function deal(){const us=IDS.slice(0,at()+1).reverse();let p=scope==='all'?[...mine(),...met(),...us.flatMap(u=>CARDS[u])]:scope==='mine'?mine():deck(scope);
  if(mode==='gender')p=p.filter(c=>c.noun);const t=day(),due=mix(p.filter(c=>st(c)&&st(c).d<=t)),fresh=p.filter(c=>!st(c)),rest=mix(p.filter(c=>st(c)&&st(c).d>t));
  const a=due.slice(0,8);a.push(...fresh.slice(0,12-a.length));a.push(...due.slice(8,20-a.length),...rest).valueOf();return mix(a.slice(0,12))}
 function mark(c,ok){const o=st(c),t=day();let b=o?.b||0;if(ok){if(!o||o.d<=t)b=Math.min(5,b+1);else{return count()}}else b=0;
@@ -347,11 +372,12 @@ async function speak(t){const me=++turn;try{if(navigator.audioSession)navigator.
  try{ctx||=new(window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
  if(unlocked)au.pause();else{au.src=HUSH;au.play().then(()=>unlocked=true,()=>{})}
  try{src?.stop()}catch(e){}window.speechSynthesis?.cancel();
- try{await clips;let c=CL[t];if(!c){await loadDict();c=CL[t]||CL[t.replace(/^(le |la |l'|les |un |une )/i,'')]}if(!c)return device(t);
+ try{await clips;let c=CL[t];if(!c){await loadDict();c=CL[t]||CL[t.replace(/^(le |la |l'|les |un |une )/i,'')]}if(!c)return device(t[0]==='§'?PLAN[t.slice(1)-1].r.p:t);
   const all=await(BUF[c[0]]||=fetch('audio/'+c[0]+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}));if(me!==turn)return;const bit=all.slice(c[1],c[2]);
   try{if(clipUrl)URL.revokeObjectURL(clipUrl);clipUrl=URL.createObjectURL(new Blob([bit],{type:'audio/mpeg'}));au.src=clipUrl;await au.play();unlocked=true;return}catch(e){if(me!==turn)return}
   const b=await ctx.decodeAudioData(bit);if(me!==turn)return;if(ctx.state!=='running')return toast('Sound is ready. Tap the speaker again.');src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start()}
- catch(e){const c=CL[t];if(c)delete BUF[c[0]];if(me===turn)device(t)}}
+ catch(e){const c=CL[t];if(c)delete BUF[c[0]];if(me===turn)device(t[0]==='§'?PLAN[t.slice(1)-1].r.p:t)}}
+const hush=()=>{turn++;au.pause();try{src?.stop()}catch(e){}window.speechSynthesis?.cancel()};
 function device(t){const s=window.speechSynthesis,vs=s?.getVoices()||[],v=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang));if(!s||vs.length&&!v)return toast('No recording for this one, and this device has no French voice.');const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.88;if(v)u.voice=v;s.speak(u)}
 const SKIP='You’ll see it again in a moment.';
 /* an empty answer counts as not remembered yet */
@@ -359,13 +385,14 @@ document.addEventListener('input',e=>{if(e.target.id==='ans'||e.target.id==='gan
 const ear=t=>`<button type="button" class="say" data-say="${esc(t)}" aria-label="Hear ${esc(t)}"><svg><use href="#ear"/></svg></button>`;
 
 /* practice */
+const scopeName=()=>`Plan week ${scope.slice(1)}: ${scope[0]==='w'?'words':'dictation'}`;
 function stage(){document.body.classList.toggle('playing',!!ses);const E=$('stage');
  if(!ses){const nm=scope==='all'?'Everything so far':scope==='mine'?'My words':'Unit '+scope;
   E.innerHTML=`<h2>Practice</h2><div class="modes">${Object.entries(MODES).map(([k,[a,b]])=>`<button id="m-${k}" data-mode="${k}" aria-pressed="${k===mode}">${a}<small>${b}</small></button>`).join('')}</div>
-  <div class="two"><label>Cards from<select id="scope"><option value="all">All so far</option><option value="mine">My words</option>${IDS.slice(0,at()+1).reverse().map(u=>`<option value="${u}">${u} ${esc(T[u][0])}</option>`).join('')}</select></label><label>Daily goal<select id="daily">${[10,20,30,50].map(n=>`<option value="${n}">${n} cards</option>`).join('')}</select></label></div>
+  <div class="two"><label>Cards from<select id="scope"><option value="all">All so far</option><option value="mine">My words</option>${/^[wd]\d/.test(scope)?`<option value="${scope}">${scopeName()}</option>`:''}${IDS.slice(0,at()+1).reverse().map(u=>`<option value="${u}">${u} ${esc(T[u][0])}</option>`).join('')}</select></label><label>Daily goal<select id="daily">${[10,20,30,50].map(n=>`<option value="${n}">${n} cards</option>`).join('')}</select></label></div>
   <button class="go" id="start" ${ready?'':'disabled'}>${ready?'Start 12 cards':'Opening…'}</button>`;$('scope').value=scope;if(!$('scope').value)$('scope').value=scope='all';$('daily').value=daily();return}
  const {q,i,ph}=ses,c=q[i];
- if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${ses.miss.length?'Bien joué !':'Parfait !'}</div><p>${ses.first} of ${ses.n} right the first time.</p>${ses.miss.length?`<p class="ans">Look again at ${ses.miss.map(m=>`<b lang="fr">${esc(m)}</b>`).join(', ')}</p>`:''}</div><div class="two"><button id="home">Done</button><button class="go" id="start">12 more</button></div>`;return}
+ if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${ses.miss.length?'Bien joué !':'Parfait !'}</div><p>${ses.first} of ${ses.n} right the first time.</p>${ses.miss.length?`<p class="ans">Look again at ${ses.miss.map(m=>`<b lang="fr">${esc(m)}</b>`).join(', ')}</p>`:''}</div><div class="two">${ses.plan?'<button data-toplan="1">Back to plan</button>':'<button id="home">Done</button>'}<button class="go" id="start">${ses.plan?'Again':'12 more'}</button></div>`;if(ses.plan)tickDay(ses.plan);return}
  const m=ses.mode,ok=ses.ok;let mid,foot;
  const res=ph?`<div class="ans"><b lang="fr">${esc(c.fr)}</b> means ${esc(c.en)}</div>${ses.msg?`<p>${esc(ses.msg)}</p>`:''}`:'';
  if(m==='flash'){mid=`<div class="big" lang="fr">${esc(c.fr)}</div>${ear(c.fr)}${ph?`<div class="ans">${esc(c.en)}</div>`:''}`;foot=ph?`<div class="two"><button data-ans="0">Not yet</button><button class="go" data-ans="1">Got it</button></div>`:`<button class="go" id="flip">Show the meaning</button>`}
@@ -374,7 +401,7 @@ function stage(){document.body.classList.toggle('playing',!!ses);const E=$('stag
   foot=ph?'<button class="go" id="next">Next</button>':`<form id="af"><label>In French<input id="ans" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label><div class="row" lang="fr">${[...'éèêàçùîœ'].map(x=>`<button type="button" data-ch="${x}" style="padding:4px 0;width:44px">${x}</button>`).join('')}</div><button class="go" data-chk>I don’t remember</button></form>`}
  E.innerHTML=`<div class="top"><span>${Math.min(i+1,q.length)} of ${q.length}</span><button class="bare" id="home">Stop</button></div><div class="bar"><i style="width:${i/q.length*100}%"></i></div><div class="q" aria-live="polite">${mid}</div>${foot}`;
  (E.querySelector('#ans')||E.querySelector('.go')||E.querySelector('[data-g]'))?.focus({preventScroll:true})}
-function start(){const q=deal();if(!q.length)return toast(scope==='mine'?'Save a word below first.':'No nouns here. Pick another set.');ses={mode,q,i:0,ph:0,n:q.length,first:0,miss:[],seen:{}};stage();hear()}
+function start(pl){const q=deal();if(!q.length)return toast(scope==='mine'?'Save a word below first.':'No nouns here. Pick another set.');ses={plan:pl||(ses?.plan&&/^[wd]\d/.test(scope)?ses.plan:''),mode,q,i:0,ph:0,n:q.length,first:0,miss:[],seen:{}};stage();hear()}
 const hear=()=>{if(ses?.mode==='listen'&&!ses.ph&&ses.q[ses.i])speak(ses.q[ses.i].fr)};
 function judge(ok,msg){const c=ses.q[ses.i],id=c.u+c.k;ses.ok=ok;ses.msg=msg||'';if(!ses.seen[id]){ses.seen[id]=1;if(ok)ses.first++}
  if(!ok){if(!ses.miss.includes(c.fr))ses.miss.push(c.fr);ses.q.splice(Math.min(ses.i+4,ses.q.length),0,c)}mark(c,ok);apple()}
@@ -390,6 +417,7 @@ const sky=(e,a)=>e.innerHTML=a.map(([s,x,y,w,f,r])=>`<svg style="left:${x}%;top:
 sky($('sky'),[['star',3,8,34,'star',-12],['spark',14,80,26,'pink',0],['shell',2,58,44,'pink',-18],['star',38,6,24,'pink',14],['star',43,82,32,'star',8],['spark',47,30,20,'star',0],['star',95,5,30,'star',20],['spark',94,88,24,'pink',0]]);
 sky($('sky3'),[['star',66,3,34,'star',-10],['bow',88,2,64,'pink',8],['spark',56,5,22,'pink',0],['shell',1,60,40,'pink',-14],['star',95,55,30,'star',12]]);
 sky($('sky4'),[['star',38,2,32,'star',-10],['spark',58,4,24,'pink',0],['bow',86,2,66,'pink',8],['star',96,46,28,'star',14],['shell',1,72,38,'pink',-14]]);
+sky($('sky6'),[['star',4,3,34,'star',-12],['bow',86,2,64,'pink',8],['spark',94,40,24,'pink',0],['shell',1,70,40,'pink',-16],['star',95,82,30,'star',14]]);
 sky($('sky5'),[['star',62,3,30,'star',-10],['bow',88,3,62,'pink',8],['spark',4,64,26,'pink',0],['star',95,58,30,'star',12],['shell',1,86,36,'pink',-14]]);
 sky($('sky2'),[['star',30,4,32,'star',-10],['shell',68,3,40,'pink',16],['spark',50,4,24,'pink',0],['star',95,60,30,'star',12],['spark',1,70,26,'pink',0],['star',20,93,28,'pink',6],['shell',72,92,40,'star',-12]]);
 const word=(c,x='')=>`<li>${ear(c.fr)}<div><b lang="fr">${esc(c.fr)}${c.g&&/^l'/.test(c.fr)?` <span style="font-weight:400">(${c.g})</span>`:''}</b><small>${esc(c.en)}</small></div>${known(c)?'<svg width="24" height="24" fill="var(--star)" role="img" aria-label="Learned"><use href="#star"/></svg>':''}${x}</li>`;
@@ -415,8 +443,8 @@ function find(reset){if(reset)shown=20;const raw=$('dq').value,q=bare(raw);if(!D
   if(s)R.push([s-(az?0:e.r/700),e])}
  if(!az)R.sort((a,b)=>b[0]-a[0]);hits=R.map(x=>x[1]);
  $('dn').textContent=hits.length?hits.length+(hits.length===1?' word':' words'):`Nothing for “${raw.trim()}”. Try the basic form, or fewer letters.`;$('dl').innerHTML=hits.slice(0,shown).map(e=>entry(e,q)).join('');$('dm').hidden=hits.length<=shown}
-const PRE={section:{name:'Finish Section 2',kind:'section',target:30,unit:'units'},words:{name:'Learn 300 French words',kind:'words',target:300,unit:'words'}};
-const cur=g=>Math.min(g.target,g.kind==='section'?Math.max(0,at()-10):g.kind==='words'?learned():g.cur||0);
+const PRE={section:{name:'Finish Section 2',kind:'section',target:30,unit:'units'},words:{name:'Learn 300 French words',kind:'words',target:300,unit:'words'},plan:{name:'Reach B1 French',kind:'plan',target:PLAN.length*7,unit:'days'}};
+const cur=g=>Math.min(g.target,g.kind==='section'?Math.max(0,at()-10):g.kind==='words'?learned():g.kind==='plan'?pdone():g.cur||0);
 function goals(){const a=Object.entries(S.goals).sort((x,y)=>(cur(x[1])>=x[1].target)-(cur(y[1])>=y[1].target)||x[1].t-y[1].t),has=k=>a.some(g=>g[1].kind===k),foc=document.activeElement?.id;
  const pre=Object.entries(PRE).filter(([k])=>!has(k)).map(([k,p])=>`<button data-pre="${k}" ${ready?'':'disabled'}>${p.name}</button>`).join('');
  $('add').disabled=!ready;
@@ -424,7 +452,7 @@ function goals(){const a=Object.entries(S.goals).sort((x,y)=>(cur(x[1])>=x[1].ta
   const when=done?'Finished. Bravo !':dl===null?'':dl<0?'The date has passed. Edit it if you need longer.':dl===0?'Due today':dl+(dl===1?' day left':' days left');
   const W='M4 27C24 2 44 2 64 27S104 52 124 27 164 2 184 27 224 52 244 27 284 2 304 27 344 52 364 27 384 6 396 20';
   return`<article class="g"><div class="t"><h3>${esc(g.name)}</h3><div class="n">${c} / ${g.target}</div></div><svg viewBox="0 0 400 54" preserveAspectRatio="none" role="img" aria-label="${Math.round(pc)}% done"><g fill="none" stroke-linecap="round"><path d="${W}" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 7" vector-effect="non-scaling-stroke"/>${pc?`<path d="${W}" pathLength="100" stroke="var(--line)" stroke-width="12" stroke-dasharray="${pc} 200"/><path d="${W}" pathLength="100" stroke="var(--red)" stroke-width="9" stroke-dasharray="${pc} 200"/><path d="${W}" pathLength="100" stroke="var(--flesh)" stroke-width="2" stroke-dasharray="${pc} 200" transform="translate(0 2.500)"/>`:''}</g></svg>
-  <div class="row"><p>${esc([g.kind?(g.kind==='section'?'Follows the unit you’re on':'Counts words you got right on two separate days'):g.unit,when].filter(Boolean).join(' · '))}</p>${g.kind?'':`<button id="dn-${id}" data-step="-1" data-id="${id}" aria-label="One less" ${c?'':'disabled'}>−1</button><button id="up-${id}" class="go" data-step="1" data-id="${id}" aria-label="One more" ${done?'disabled':''}>+1</button>`}<button data-edit="${id}">Edit</button><button class="bare" data-delg="${id}">Delete</button></div></article>`}).join('')
+  <div class="row"><p>${esc([g.kind?(g.kind==='section'?'Follows the unit you’re on':g.kind==='plan'?'Counts the days you finish in your plan':'Counts words you got right on two separate days'):g.unit,when].filter(Boolean).join(' · '))}</p>${g.kind?'':`<button id="dn-${id}" data-step="-1" data-id="${id}" aria-label="One less" ${c?'':'disabled'}>−1</button><button id="up-${id}" class="go" data-step="1" data-id="${id}" aria-label="One more" ${done?'disabled':''}>+1</button>`}<button data-edit="${id}">Edit</button><button class="bare" data-delg="${id}">Delete</button></div></article>`}).join('')
   +(a.length?(pre?`<div class="row">${pre}</div>`:''):`<div class="g" style="text-align:center"><svg style="width:120px;height:84px;margin:auto" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><h3>What are you working towards?</h3><p style="margin:8px 0 14px">Start with a French goal that fills itself in, or make your own.</p><div class="row" style="justify-content:center">${pre}</div></div>`);
  if(foc)$(foc)?.focus({preventScroll:true})}
 /* grammar */
@@ -433,13 +461,18 @@ const gb=c=>st(c)?.b||0;
 function gsum(){const n=GQ.filter(c=>gb(c)>0).length;$('gsum').textContent=`Everything from units 2-1 to 2-15 in ${NOTES.length} notes. You have ${n} of ${GQ.length} questions right so far.`;for(const o of NOTES){const l=GQ.filter(c=>c.note===o);$('gc-'+o.k).textContent=l.filter(c=>gb(c)>0).length+'/'+l.length}}
 const tone=h=>h.replace(/<(?!\/?[bi]>)/g,'&lt;');
 $('gt2').innerHTML=NOTES.map(o=>`<details id="r-${o.k}"><summary><span>${esc(o.t)}</span><small id="gc-${o.k}"></small></summary><div class="lesson">${o.s.map(t=>`<section id="s-${t.id}"><h3>${esc(t.h)}</h3><ul>${t.n.map(x=>`<li>${tone(x)}</li>`).join('')}</ul><div class="scroll"><table class="${t.tb[0].length>3?'wide':''}"><thead><tr>${t.tb[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.tb.slice(1).map(w=>`<tr>${w.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><ul class="w">${t.ex.map(([a,b])=>`<li>${ear(a)}<div><b lang="fr">${esc(a)}</b><small>${esc(b)}</small></div></li>`).join('')}</ul><p class="watch"><b>Watch out:</b> ${esc(t.w)}</p></section>`).join('')}<button class="go" data-gp="${o.k}" style="justify-self:start">Practise this note</button></div></details>`).join('');
-function gstart(k){gset=k;const t=day(),p=k==='all'?GQ:GQ.filter(c=>c.note.k===k),due=mix(p.filter(c=>st(c)&&st(c).d<=t)),fresh=mix(p.filter(c=>!st(c))),rest=mix(p.filter(c=>st(c)&&st(c).d>t));
- const q=mix([...due.slice(0,6),...fresh,...due.slice(6),...rest].slice(0,10));gs={q:q.map(c=>c.k),i:0,ph:0,n:q.length,first:0,seen:{},miss:[]};gstage()}
-const gcur=()=>GQ.find(c=>c.k===gs.q[gs.i]);
-function gstage(){const E=$('gstage');
+const AQ=[...GQ,...PQ];
+/* w = one week's lesson, r = the weeks a revision covers, c = the Sunday check: this week plus older questions */
+function pool(k){const n=+k.slice(1);if(k==='all')return[GQ,10];if(!/^[wrc]\d+$/.test(k))return[GQ.filter(c=>c.note.k===k),10];const l=span(n),own=PQ.filter(c=>l.includes(c.wk));
+ if(k[0]==='w')return[own,6];if(k[0]==='r')return[own,12];const old=mix([...GQ,...PQ.filter(c=>c.wk<l[0])]).sort((a,b)=>(st(a)?.d||'9')<(st(b)?.d||'9')?-1:1);return[[...mix([...own]).slice(0,6),...old.slice(0,PLAN[n-1].q?6:12)],12]}
+function gstart(k,pl){if(gs&&!pl&&k===gset)pl=gs.plan;gset=k;const t=day(),[p,size]=pool(k),due=mix(p.filter(c=>st(c)&&st(c).d<=t)),fresh=mix(p.filter(c=>!st(c))),rest=mix(p.filter(c=>st(c)&&st(c).d>t));
+ const q=mix([...due.slice(0,6),...fresh,...due.slice(6),...rest].slice(0,size));gs={plan:pl||'',q:q.map(c=>c.k),i:0,ph:0,n:q.length,first:0,seen:{},miss:[]};gstage()}
+const gcur=()=>AQ.find(c=>c.k===gs.q[gs.i]);
+function gstage(){const pl=!!gs?.plan,E=$(pl?'pstage':'gstage');$('pstage').hidden=!pl;$('pbody').hidden=pl;if(!pl)$('pstage').innerHTML='';
+ if(pl)$('gstage').innerHTML='<div class="q"><p>You have questions open in your plan.</p></div><div class="two"><button data-gend="1">Close them</button><button class="go" data-toplan="1">Go to plan</button></div>';
  if(!gs){E.innerHTML=`<div class="q"><svg width="80" height="80" fill="var(--star)" aria-hidden="true"><use href="#star"/></svg><div class="big">Mixed practice</div><p>10 questions from all your notes. The ones you miss come back sooner.</p></div><button class="go" data-gp="all" ${ready?'':'disabled'}>${ready?'Start 10 questions':'Opening…'}</button>`;return}
  const c=gcur();
- if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${gs.miss.length?'Bien joué !':'Parfait !'}</div><p>${gs.first} of ${gs.n} right the first time.</p>${gs.miss.length?`<p>Rules to read again:</p><div class="row" style="justify-content:center">${gs.miss.map(k=>`<button data-rule="${k}">${esc(GQ.find(c=>c.t.id===k).t.h)}</button>`).join('')}</div>`:''}</div><div class="two"><button data-gend="1">Done</button><button class="go" data-gp="${gset}">Practise again</button></div>`;return}
+ if(!c){E.innerHTML=`<div class="q"><svg width="110" height="78" fill="var(--pink)" aria-hidden="true"><use href="#bow"/></svg><div class="big" lang="fr">${gs.miss.length?'Bien joué !':'Parfait !'}</div><p>${gs.first} of ${gs.n} right the first time.</p>${gs.miss.length?`<p>Rules to read again:</p><div class="row" style="justify-content:center">${gs.miss.map(k=>`<button data-rule="${k}">${esc(AQ.find(c=>c.t.id===k).t.h)}</button>`).join('')}</div>`:''}</div><div class="two"><button data-gend="1">Done</button><button class="go" data-gp="${gset}">Practise again</button></div>`;if(pl)tickDay(gs.plan);return}
  const[p,o,a,en,why]=c.x,ph=gs.ph,hint=(p.match(/\(([^)]*)\)/)||[])[1],[l,z]=p.replace(/\s*\([^)]*\)/,'').split('___');
  const sen=ph?esc(l)+`<b style="color:var(--red)">${esc(a.trim())}</b>`+esc(/'$/.test(a)?z.trimStart():/ $/.test(a)?' '+z:z):esc(l)+'<span class="gap" role="img" aria-label="blank">&nbsp;</span>'+esc(z);
  E.innerHTML=`<div class="top"><span>${gs.i+1} of ${gs.q.length}</span><button class="bare" data-gend="1">Stop</button></div><div class="bar"><i style="width:${gs.i/gs.q.length*100}%"></i></div><div class="q" aria-live="polite">${ph?`<p><b>${gs.ok?'Right':gs.msg===SKIP?'Here it is':'Not this time'}</b>${gs.msg?'. '+esc(gs.msg):''}</p>`:''}<div class="big" lang="fr">${sen}</div><p>${esc(en)}</p>${!ph&&hint?`<p>Use: <b>${esc(hint)}</b></p>`:''}${ph?ear(c.fr)+`<p class="why">${esc(why)}</p>`:''}</div>`+
@@ -447,6 +480,45 @@ function gstage(){const E=$('gstage');
  (E.querySelector('#gans')||E.querySelector('#gnext'))?.focus({preventScroll:true})}
 function ganswer(v,typed){const c=gcur(),a=plain(c.x[2]),b=plain(v),skip=typed&&!b;let ok=a===b;gs.msg=skip?SKIP:'';if(!ok&&typed&&!skip&&loose(c.x[2])===loose(v)){ok=true;gs.msg='Just note the accents below'}if(!ok&&typed&&!skip)gs.msg='You wrote “'+v.trim()+'”';
  gs.ok=ok;gs.ph=1;if(!gs.seen[c.k]){gs.seen[c.k]=1;if(ok)gs.first++}if(!ok){if(!gs.miss.includes(c.t.id))gs.miss.push(c.t.id);gs.q.splice(Math.min(gs.i+4,gs.q.length),0,c.k)}mark(c,ok);apple();gsum();gstage()}
+/* the year plan: S.plan holds main {start}, one document per day '13-1' {a: activity done, b: extra done}, and 't13' {x: the week's writing} */
+const DAYS=[['Lesson',20],['New words',15],['Dictation',15],['Read and listen',20],['Speak',15],['Write',25],['Weekly check',15]],LEVELS=[['A1: the basics',1,12],['A2: past, future and everyday life',13,30],['B1: opinions, stories and nuance',31,47],['Practice exams',48,51]];
+let ps=null,rd={},showText=false,rec=null,recUrl='',wT;
+const noon=s=>new Date(s+'T12:00'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),plus=(s,n)=>{const d=noon(s);d.setDate(d.getDate()+n);return iso(d)};
+const pstart=()=>S.plan.main?.start||'2027-01-04',LAST=PLAN.length*7,pnow=()=>Math.round((noon(day())-noon(pstart()))/864e5),pid=i=>(Math.floor(i/7)+1)+'-'+(i%7+1),pok=i=>!!S.plan[pid(i)]?.a;
+const pdone=()=>{let n=0;for(let i=0;i<LAST;i++)n+=pok(i);return n},pnext=()=>{for(let i=0;i<LAST;i++)if(!pok(i))return i;return LAST-1};
+const nice=(s,o)=>noon(s).toLocaleDateString('en-GB',o||{weekday:'long',day:'numeric',month:'long'});
+const sel=()=>ps??=Math.max(0,Math.min(LAST-1,pnow()));
+function tickDay(id,on=true,k='a'){const o=S.plan[id]||{};if(!!o[k]===on)return;save('plan',id,{...o,[k]:on?Date.now():0});phead();goals()}
+const passage=n=>PLAN[n-1].r?n:n-3;
+function what(n,d){const w=PLAN[n-1],l=span(n),wks=w.exam?'all your weeks':'weeks '+l[0]+' to '+l[l.length-1];
+ return[w.q?'Read the rule, then answer 6 questions':'12 questions from '+wks,w.q?'10 words for this week':'Words from '+wks,w.q?'Hear each sentence and write it':'Sentences from '+wks,w.r?w.r.t:'Listen again, without the text',w.exam?'Exam speaking task':'Say it out loud, record it if you like',w.exam?'Exam writing task':'A short text on this week’s topic',w.q?'This week’s rule, plus older ones':'Questions from everything so far'][d]}
+const extra=(n,d)=>n>=13&&(d===2||d===5)?['Real French','A podcast, a series or a video in French, with French subtitles if there are any']:['Duolingo','Two lessons, carrying on from where you are'];
+function phead(){const i=sel(),n=Math.floor(i/7)+1,d=i%7,w=PLAN[n-1],date=plus(pstart(),i),now=pnow(),id=pid(i),o=S.plan[id]||{},ex=extra(n,d),c=S.days[date]?.n||0,late=Array.from({length:Math.max(0,Math.min(LAST,now))},(_,j)=>j).filter(j=>!pok(j)).length,foc=document.activeElement?.id;
+ const tick=(k,on,lab)=>`<button class="tick" id="pt-${k}" data-pt="${k}" aria-pressed="${!!on}" aria-label="${on?'Mark as not done':'Mark as done'}: ${lab}"><svg><use href="#star"/></svg></button>`;
+ $('phead').innerHTML=`<div><p>${now<0&&i===0?'Starts '+nice(date):(i===now?'Today, ':'')+nice(date)}</p><h2>Week ${n}: ${esc(w.t)}</h2></div>
+ <div class="days">${DAYS.map(([t],j)=>{const k=(n-1)*7+j,x=plus(pstart(),k);return`<button id="pd-${j}" data-pd="${k}" aria-pressed="${j===d}" class="${pok(k)?'ok':''} ${k===now?'td':''}" aria-label="${nice(x)}: ${t}${pok(k)?', done':''}"><svg aria-hidden="true"><use href="#star"/></svg>${nice(x,{weekday:'short'})}</button>`}).join('')}</div>
+ <ul class="todo"><li>${tick('a',o.a,DAYS[d][0])}<div><b>${DAYS[d][0]}</b><small>${esc(what(n,d))}</small></div><small>${DAYS[d][1]} min</small></li>
+ <li>${tick('b',o.b,ex[0])}<div><b>${ex[0]}</b><small>${ex[1]}</small></div><small>15 min</small></li>
+ <li><span class="tick" style="height:44px" ${c>=daily()?'':'aria-hidden="true"'}><svg style="fill:${c>=daily()?'var(--star)':'transparent'}" role="img" aria-label="Done"><use href="#star"/></svg></span><div><b>Cards</b><small>${date===day()?c+' of '+daily()+' today. Fills in by itself':daily()+' cards. Fills in by itself on the day'}</small></div>${date===day()?`<button data-pcards="1">Practise</button>`:'<small>10 min</small>'}</li></ul>
+ ${late?`<div class="watch"><p>${late===1?'One earlier day isn’t':late+' earlier days aren’t'} finished. That’s fine.</p><div class="row" style="margin-top:8px"><button data-pd="${pnext()}">Go to the first one</button><button data-pshift="1">Move the plan to today</button></div></div>`:''}
+ ${i!==now&&now>=0&&now<LAST?`<button class="bare" style="justify-self:start" data-pd="${now}">Back to today</button>`:''}`;
+ if(foc&&/^p[td]-/.test(foc))$(foc)?.focus({preventScroll:true});
+ $('pstart').value=pstart();$('pend').textContent=`${pdone()} of ${LAST} days done. The plan ends on ${nice(plus(pstart(),LAST-1),{day:'numeric',month:'long',year:'numeric'})}.`;
+ const op=[...$('pyear').querySelectorAll('details')].map(e=>e.open);
+ $('pyear').innerHTML=LEVELS.map(([t,a,b],x)=>{let k=0;for(let j=(a-1)*7;j<b*7;j++)k+=pok(j);return`<details ${(op.length?op[x]:n>=a&&n<=b)?'open':''}><summary><span>${t}</span><small>${k}/${(b-a+1)*7} days</small></summary><ul class="wk">${PLAN.slice(a-1,b).map(w=>{let k=0;for(let j=0;j<7;j++)k+=pok((w.i-1)*7+j);return`<li><button data-pw="${w.i}" ${w.i===n?'aria-current="true"':''}><b>${w.i}</b><span>${esc(w.t)}</span><small>${k===7?'Done':k?k+'/7':nice(plus(pstart(),(w.i-1)*7),{day:'numeric',month:'short'})}</small></button></li>`}).join('')}</ul></details>`}).join('')}
+const lessonHtml=t=>`<ul>${t.n.map(x=>`<li>${tone(x)}</li>`).join('')}</ul><div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="${t.tb[0].length>3?'wide':''}"><thead><tr>${t.tb[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${t.tb.slice(1).map(w=>`<tr>${w.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><ul class="w">${t.ex.map(([a,b])=>`<li>${ear(a)}<div><b lang="fr">${esc(a)}</b><small>${esc(b)}</small></div></li>`).join('')}</ul><p class="watch"><b>Watch out:</b> ${esc(t.w)}</p>`;
+function pbody(){const i=sel(),n=Math.floor(i/7)+1,d=i%7,w=PLAN[n-1],B=$('pbody'),go=(t,a)=>`<button class="go" style="justify-self:start" ${a} ${ready?'':'disabled'}>${ready?t:'Opening…'}</button>`,h=t=>`<h3>${esc(t)}</h3>`,list=c=>`<ul class="w" style="padding:0">${c.map(c=>word(c)).join('')}</ul>`;
+ if(d===0)B.innerHTML=w.q?`<div class="lesson">${h(w.t)}${lessonHtml(w)}</div>${go('Start 6 questions',`data-pq="w${n}"`)}`:`${h('What you covered')}<div class="row">${(w.exam?span(n).slice(-10):span(n)).map(k=>`<button data-pw="${k}">${esc(PLAN[k-1].t)}</button>`).join('')}</div><p>Read any rule you’re unsure of, then try the questions.</p>${go('Start 12 questions',`data-pq="r${n}"`)}`;
+ else if(d===1)B.innerHTML=`${h(w.q?'This week’s words':'Words to keep')}<p>${w.q?'Listen and repeat each one, then practise.':'The ones you miss most come up first.'}</p>${go('Practise the words',`data-ps="w${n}"`)}${w.q?list(CARDS['w'+n]):''}`;
+ else if(d===2)B.innerHTML=`${h('Write what you hear')}<p>You’ll hear a full sentence. Play it as often as you need, then write it. Missing accents still count as right.</p>${go('Start the dictation',`data-ps="d${n}"`)}`;
+ else if(d===3){const k=passage(n),r=PLAN[k-1].r,hide=!showText&&(!w.r||n===48),A=rd[k]||{};B.innerHTML=`${h(r.t)}<p>${hide?'Listen twice and answer before you show the text.':'Listen once without reading, then read along.'}</p><div class="row"><button class="go" data-say="§${k}">Listen</button><button data-hush="1">Stop</button>${hide?'<button data-ptext="1">Show the text</button>':''}</div>${hide?'':`<p class="txt" lang="fr">${esc(r.p)}</p>`}${r.q.map(([q,o,a],j)=>`<div class="rq"><b>${esc(q)}</b><div class="opts">${o.split('/').map(x=>`<button data-ra="${j}" data-v="${esc(x)}" ${A[j]?'disabled':''} class="${A[j]?(x===a?'yes':x===A[j]?'no1':''):''}">${esc(x)}</button>`).join('')}</div>${A[j]?`<p role="status">${A[j]===a?'Right.':'Not this time. The answer is: '+esc(a)}</p>`:''}</div>`).join('')}${Object.keys(A).length===r.q.length?`<p><b>${r.q.filter((q,j)=>A[j]===q[2]).length} of ${r.q.length} right.</b></p><button style="justify-self:start" data-rx="${k}">Try again</button>`:''}`}
+ else if(d===4)B.innerHTML=`${h('Your topic')}<p style="font-size:18px">${esc(w.s)}</p><p>Go through it once with notes and once without. Then record yourself and listen for one thing to fix.</p><div class="row"><button class="go" data-rec="1">${rec?'Stop recording':recUrl?'Record again':'Record'}</button></div>${rec?'<p role="status">Recording…</p>':''}${recUrl&&!rec?`<audio controls src="${recUrl}" style="width:100%"></audio>`:''}<p style="font-size:14px">Recordings stay on this device and disappear when you close the app.</p>${go('I’ve done it','data-pdone="1"')}`;
+ else if(d===5){const x=S.plan['t'+n]?.x||'';B.innerHTML=`${h('Your topic')}<p style="font-size:18px">${esc(w.wr)}</p><label>Your text<textarea id="ptx" lang="fr" maxlength="6000" style="min-height:240px">${esc(x)}</textarea></label><p id="pwc" style="font-size:14px"></p><div class="row">${go('I’ve finished','data-pdone="1"')}<button data-pcopy="1">Copy my text</button></div><p style="font-size:14px">Your text saves as you type. To get it corrected, copy it and paste it into Claude, or show it to someone who speaks French.</p>`;wc()}
+ else B.innerHTML=`${h('How much stuck?')}<p>12 questions: this week’s rule and older ones. The ones you miss come back sooner.</p>${go('Start the check',`data-pq="c${n}"`)}`}
+const wc=()=>{const n=($('ptx').value.trim().match(/\S+/g)||[]).length;$('pwc').textContent=n===1?'1 word':n+' words'};
+function pgo(i){if(rec)rec.stop();hush();ps=i;showText=false;if(gs?.plan){gs=null;gstage()}phead();pbody();$('phead').scrollIntoView({block:'start'})}
+async function record(){if(rec)return rec.stop();hush();try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:true}),r=new MediaRecorder(s),b=[];r.ondataavailable=e=>b.push(e.data);r.onstop=()=>{s.getTracks().forEach(t=>t.stop());if(recUrl)URL.revokeObjectURL(recUrl);recUrl=URL.createObjectURL(new Blob(b,{type:r.mimeType}));rec=null;if(sel()%7===4)pbody()};r.start();rec=r;pbody()}catch(e){toast('The microphone isn’t available. Check that this app may use it.')}}
 /* notes and reminders */
 let nedit=null,rems='';const told={};
 const REM={d:[['','No reminder'],['0','At the time'],['60','1 hour before'],['1440','1 day before']],u:[['','No reminder'],['day','Every day until done'],['week','Every week until done']]};
@@ -477,10 +549,10 @@ function nform(id){nedit=id||null;const n=S.notes[id]||{text:'',date:'',time:'',
 const nlabels=()=>{$('nlab').textContent=nedit?'Edit note':'What do you want to do? One per line.';$('nsave').textContent=nedit?'Save':'Add';$('ncan').hidden=!nedit};
 setInterval(()=>{if(ready){remind()}},20000);
 let today=day();setInterval(()=>{if(today!==day()){today=day();all(1)}},60000);
-function form(id){editing=id||null;const g=S.goals[id]||{name:'',target:10,unit:'',cur:0,by:''};$('gf').hidden=false;$('gt').textContent=id?'Edit goal':'New goal';$('gname').value=g.name;$('gtar').value=g.target;$('gunit').value=g.unit||'';$('gcur').value=g.cur||0;$('gby').value=g.by||'';for(const i of['gunit','gcur'])$(i).closest('label').hidden=!!g.kind;$('gtar').disabled=g.kind==='section';$('gname').focus();$('gf').scrollIntoView({block:'nearest'})}
+function form(id){editing=id||null;const g=S.goals[id]||{name:'',target:10,unit:'',cur:0,by:''};$('gf').hidden=false;$('gt').textContent=id?'Edit goal':'New goal';$('gname').value=g.name;$('gtar').value=g.target;$('gunit').value=g.unit||'';$('gcur').value=g.cur||0;$('gby').value=g.by||'';for(const i of['gunit','gcur'])$(i).closest('label').hidden=!!g.kind;$('gtar').disabled=/section|plan/.test(g.kind);$('gname').focus();$('gf').scrollIntoView({block:'nearest'})}
 function toast(t,f){undo=f||null;$('toast').hidden=false;$('toast').firstChild.textContent=t;$('toast').lastChild.hidden=!f;clearTimeout(toastT);toastT=setTimeout(()=>$('toast').hidden=true,6000)}
-function show(){view={'#goals':'goals','#dictionary':'dictionary','#notes':'notes','#grammar':'grammar'}[location.hash]||'french';for(const[k,n,v]of[['vf','nf','french'],['vgr','ngr','grammar'],['vd','nd','dictionary'],['vg','ng','goals'],['vn','nn','notes']]){$(k).hidden=view!==v;if(view===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}if(view==='dictionary')find()}
-function all(sync){apple();units();goals();gsum();if(!gs||!sync)gstage();notes();remind();if(view==='dictionary'&&DICT)find();if(!ses||!sync)stage()}
+function show(){view={'#goals':'goals','#dictionary':'dictionary','#notes':'notes','#grammar':'grammar','#plan':'plan'}[location.hash]||'french';for(const[k,n,v]of[['vf','nf','french'],['vp','np','plan'],['vgr','ngr','grammar'],['vd','nd','dictionary'],['vg','ng','goals'],['vn','nn','notes']]){$(k).hidden=view!==v;if(view===v)$(n).setAttribute('aria-current','page');else $(n).removeAttribute('aria-current')}if(view==='dictionary')find()}
+let ready0=false;function all(sync){phead();if(!sync||!ready0&&ready)pbody();ready0=ready;apple();units();goals();gsum();if(!gs||!sync)gstage();notes();remind();if(view==='dictionary'&&DICT)find();if(!ses||!sync)stage()}
 
 /* day and night */
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)');let look='';try{look=localStorage.getItem('pomme-look')||''}catch(e){}
@@ -491,7 +563,20 @@ mq.addEventListener('change',paint);const themeWatch=new MutationObserver(paint)
 
 /* events */
 document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(k){e.preventDefault();return openIcs(k.dataset.ics)}const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
- if(d.say)speak(d.say);else if(d.mode){mode=d.mode;stage();$('m-'+mode).focus()}
+ if(d.say)speak(d.say);
+ else if(d.hush)hush();else if(d.toplan){ses=null;stage();location.hash='#plan';phead()}
+ else if(d.pd)pgo(+d.pd);else if(d.pw)pgo((d.pw-1)*7)
+ else if(d.ptext){showText=true;pbody()}else if(d.rec)record()
+ else if(d.pcards){scope='all';stage();location.hash='#french'}
+ else if(d.pcopy){const t=$('ptx').value;navigator.clipboard?.writeText(t).then(()=>toast('Copied.'),()=>{$('ptx').select();toast('Select and copy the text above.')})}
+ else if(!ready&&(d.pt||d.pq||d.ps||d.pdone||d.ra||d.rx||d.pshift))toast('One moment, still opening your progress.')
+ else if(d.pt){const id=pid(sel());tickDay(id,!S.plan[id]?.[d.pt],d.pt)}
+ else if(d.pq){gstart(d.pq,pid(sel()));$('pstage').scrollIntoView({block:'start'})}
+ else if(d.ps){scope=d.ps;mode=d.ps[0]==='d'?'listen':'type';location.hash='#french';start(pid(sel()));document.body.dataset.top='1'}
+ else if(d.pdone){tickDay(pid(sel()));toast('Bravo ! Day done.')}
+ else if(d.ra){const k=passage(Math.floor(sel()/7)+1),r=PLAN[k-1].r;rd[k]={...rd[k],[d.ra]:d.v};count();apple();pbody();if(Object.keys(rd[k]).length===r.q.length)tickDay(pid(sel()));else phead()}
+ else if(d.rx){delete rd[d.rx];pbody()}
+ else if(d.pshift){const old=S.plan.main,go=o=>{save('plan','main',o);ps=null;phead();pbody()};go({start:plus(day(),-pnext())});toast('Your plan now picks up today.',()=>go(old||{start:'2027-01-04'}))}else if(d.mode){mode=d.mode;stage();$('m-'+mode).focus()}
  else if(b.id==='start')start();else if(b.id==='home'){ses=null;units();stage()}
  else if(b.id==='flip'){ses.ph=1;stage()}else if(d.ans){judge(d.ans==='1');next()}
  else if(d.g){judge(d.g===ses.q[ses.i].g);ses.ph=1;stage()}else if(b.id==='next')next();
@@ -502,6 +587,7 @@ document.addEventListener('click',e=>{const k=e.target.closest('[data-ics]');if(
  else if(d.delw){const w=S.mywords[d.delw];save('mywords',d.delw);units();toast('Word deleted.',()=>{save('mywords',d.delw,w);units()})}
  else if(d.gp){if(!ready)return toast('One moment, still opening your progress.');gstart(d.gp);$('gstage').scrollIntoView({block:'start'})}
  else if(d.go)ganswer(d.go);else if(b.id==='gnext'){gs.i++;gs.ph=0;gstage()}else if(d.gend){gs=null;gstage()}
+ else if(d.rule&&/^w\d/.test(d.rule))pgo((d.rule.slice(1)-1)*7)
  else if(d.rule){const e=$('s-'+d.rule);e.closest('details').open=true;e.scrollIntoView({block:'start'})}
  else if(b.id==='gall'){const l=[...$('gt2').querySelectorAll('details')],o=!l.every(e=>e.open);l.forEach(e=>e.open=o);b.textContent=o?'Close all':'Open all'}
  else if(d.gch){const a=$('gans');a.setRangeText(d.gch,a.selectionStart,a.selectionEnd,'end');a.dispatchEvent(new Event('input',{bubbles:true}));a.focus()}
@@ -530,7 +616,8 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.id;
   else raw.split(/\n+/).map(x=>x.replace(/^\s*[-*•]\s*/,'').trim()).filter(Boolean).forEach((text,i)=>save('notes','n'+(Date.now()+i).toString(36),{text,...o,done:0,t:Date.now()+i}));
   nform();notes();remind();$('nt').focus()}
  if(f==='gf'){const o=S.goals[editing]||{t:Date.now()},target=Math.max(1,Math.round(+$('gtar').value||1)),name=$('gname').value.trim();if(!name)return $('gname').focus();save('goals',editing||'g'+Date.now().toString(36),{...o,name,target,unit:$('gunit').value.trim(),cur:Math.min(target,Math.max(0,Math.round(+$('gcur').value||0))),by:$('gby').value});$('gf').hidden=true;editing=null;goals()}});
-document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='nd1')remOpts();if(i==='scope')scope=v;if(i==='daily'||i==='unit'){if(!ready)return all();if(i==='daily'){setMain({daily:+v});apple()}else{setMain({unit:v});ses||stage();units();goals()}}});
+document.addEventListener('change',e=>{const i=e.target.id,v=e.target.value;if(i==='nd1')remOpts();if(i==='pstart'){if(!v||!ready)return phead();save('plan','main',{start:v});ps=null;phead();pbody()}if(i==='scope')scope=v;if(i==='daily'||i==='unit'){if(!ready)return all();if(i==='daily'){setMain({daily:+v});apple()}else{setMain({unit:v});ses||stage();units();goals()}}});
+document.addEventListener('input',e=>{if(e.target.id!=='ptx')return;wc();const id='t'+(Math.floor(sel()/7)+1),x=e.target.value;clearTimeout(wT);wT=setTimeout(()=>{if(ready)save('plan',id,{x})},700)});
 $('find').addEventListener('input',units);$('dq').addEventListener('input',()=>find(1));
 $('list').addEventListener('toggle',e=>{if(!$('find').value)open[e.target.dataset.u]=e.target.open},true);
 addEventListener('hashchange',()=>{show();scrollTo(0,0)});
